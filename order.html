@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fjarlttqnznykmvlsxma.supabase.co" crossorigin>
+<title>订单查询 - 漫花鹿Pro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#f5f6f8;min-height:100%}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#2b2b2b}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,30,50,.86);color:#fff;font-size:13px;padding:11px 18px;border-radius:12px;z-index:60;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.opage{position:fixed;left:0;right:0;top:0;bottom:0;background:#f5f6f8;z-index:80;overflow-y:auto;display:none}
+.opage.on{display:block}
+.opbar{position:sticky;top:0;background:#fff;z-index:3;display:flex;align-items:center;height:50px;padding:0 10px;border-bottom:1px solid #eef0f4}
+.opbar .bk{width:40px;height:40px;border:0;background:transparent;font-size:26px;color:#333;cursor:pointer;line-height:1;padding:0 0 3px}
+.opbar .tt{flex:1;text-align:center;font-size:16px;font-weight:800;color:#1c1e22;margin-right:40px}
+.ohero{padding:46px 16px 22px;text-align:center;background:linear-gradient(#fff,#f5f6f8)}
+.ohero h2{font-size:20px;font-weight:800;color:#1c1e22;letter-spacing:.3px}
+.ohero p{font-size:13px;color:#9aa0a8;margin-top:12px;line-height:1.7}
+.owrap{padding:6px 14px 30px}
+.oinrow{display:flex;align-items:center;background:#fff;border:1px solid #e6e9ef;border-radius:14px;padding:4px 4px 4px 14px;margin:6px 0 10px;box-shadow:0 2px 10px rgba(20,30,60,.04)}
+.oinrow input{flex:1;border:0;outline:none;font-size:14px;background:transparent;height:44px;color:#222;min-width:0}
+.oinrow button{border:0;border-radius:10px;background:#1677ff;color:#fff;font-size:14px;font-weight:700;height:40px;padding:0 14px;display:flex;align-items:center;gap:6px;cursor:pointer;flex:0 0 auto}
+.ocache{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#7a828c;padding:2px 2px 6px}
+.ocache b{background:#eef0f4;border-radius:6px;padding:5px 10px;font-weight:600;color:#333;cursor:pointer}
+.ocache i{width:24px;height:24px;border:1px solid #dfe3e9;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#8a9099;font-style:normal;cursor:pointer}
+.onote{font-size:12.5px;color:#8a9099;line-height:1.75;margin-top:16px}
+.owarm{margin-top:14px;background:#fff9ec;border:1px solid #ffe7bd;border-radius:12px;padding:12px 14px}
+.owarm .wt{color:#f08a00;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.owarm .wc{margin-top:8px;font-size:15px;font-weight:800;color:#222;line-height:1.65}
+.owarm .wc u{color:#e23c3c;text-decoration:none}
+.ocard{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+.oc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.oc-top b{font-size:13px;color:#5a6270;font-family:ui-monospace,Menlo,monospace}
+.oc-name{font-size:15px;font-weight:700;color:#222;margin:8px 0 6px}
+.oc-bot{display:flex;justify-content:space-between;align-items:center}
+.oc-view{color:#1677ff;font-size:13px;font-weight:600}
+.odcard{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(20,30,60,.04)}
+.odt{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#1c1e22;margin-bottom:8px}
+.odt .ico{width:22px;height:22px;border-radius:6px;background:#1677ff;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
+.odrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;font-size:14px;color:#3a3f47;border-bottom:1px solid #f4f5f7}
+.odrow:last-child{border-bottom:0}
+.odrow>span{color:#7a828c;flex:0 0 auto}
+.odrow>b{font-weight:600;color:#222;text-align:right;word-break:break-all}
+.odseller{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.odseller img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#eef0f4}
+.odseller .ava0{width:24px;height:24px;border-radius:50%;background:#e8f1ff;color:#1677ff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.ost{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;background:#e6f7ec;color:#18a058}
+.ost.wait{background:#fff3e0;color:#e07b00}
+.okeybox{background:#f7f8fa;border-radius:8px;padding:8px 12px;margin-top:8px}
+.okeyrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.okeyrow .k{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all;color:#222;margin-top:2px}
+.okeyrow .cp{color:#1677ff;font-size:13px;cursor:pointer;background:none;border:0;font-weight:600;flex:0 0 auto}
+.obtn{border:1px solid #1677ff;background:#fff;color:#1677ff;border-radius:6px;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer}
+.olinkbtn{border:0;background:none;color:#1677ff;font-size:13px;font-weight:700;cursor:pointer}
+.olink{color:#1677ff;cursor:pointer}
+.odet-empty{background:#fff;border-radius:12px;padding:28px 16px;text-align:center;color:#8a9099;font-size:14px}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<script>
+var SB_URL='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1/shop';
+var SB_KEY='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
+function qpv(k){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g,' ')):''}
+var SID=(qpv('shop')||'').trim();
+var DEFQ=qpv('q')||'123456';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function yuan(v){var n=Number(v)||0;return n.toFixed(2).replace(/\.00$/,'')}
+function $(id){return document.getElementById(id)}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1700)}
+function copyText(t){
+  try{navigator.clipboard.writeText(t);toast('已复制');return}catch(e){}
+  var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('已复制')}catch(x){toast('复制失败，请长按选择')}
+  document.body.removeChild(ta);
+}
+
+function resContentHtml(content){
+  var h='';
+  if(!content)return h;
+  if(content.desc)h+='<div class="rdesc">'+esc(content.desc).replace(/\r?\n/g,'<br>')+'</div>';
+  (content.files||[]).forEach(function(f){
+    if(!f||!f.url)return;
+    h+='<div class="rfile"><div class="rfile-nm">'+esc(f.name||'安装包')+'</div><a class="rfile-btn" href="'+esc(f.url)+'" target="_blank" rel="noopener">下载安装包</a></div>';
+  });
+  (content.links||[]).forEach(function(l){
+    if(!l)return;
+    if(/^https?:\/\//i.test(l))h+='<a class="rlink" href="'+esc(l)+'" target="_blank" rel="noopener">'+esc(l)+'</a>';
+    else h+='<div class="rlink">'+esc(l)+'</div>';
+  });
+  return h;
+}
+
+/* ===== 订单查询（跨店铺） ===== */
+var ORD_HIST='mhl_oq_hist', _oqRows=[];
+function oqGetHist(){try{return JSON.parse(localStorage.getItem(ORD_HIST)||'[]')}catch(e){return []}}
+function oqSetHist(a){try{localStorage.setItem(ORD_HIST,JSON.stringify(a))}catch(e){}}
+function oqFmtT(s){if(!s)return '';var d=new Date(s);if(isNaN(d.getTime()))return String(s);function p(n){return n<10?'0'+n:''+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+function oqPageEl(){var el=document.getElementById('oqPage');if(!el){el=document.createElement('div');el.id='oqPage';el.className='opage';document.body.appendChild(el)}return el}
+function oqOpen(){var el=oqPageEl();el.classList.add('on');el.scrollTop=0;oqDrawSearch()}
+function oqClose(){var el=document.getElementById('oqPage');if(el)el.classList.remove('on')}
+function oqRow(k,v){return '<div class="odrow"><span>'+esc(k)+'</span><b>'+(v==null||v===''?'':esc(v))+'</b></div>'}
+function oqDrawSearch(){
+  var hist=oqGetHist(),el=oqPageEl();
+  var h='<div class="opbar"><button class="bk" id="oqBk">&#8249;</button><div class="tt">订单查询</div></div>'+
+    '<div class="ohero"><h2>轻松查询订单，即刻享受自动交易</h2><p>在此输入您的预留联系方式/订单号<br>如遗忘请联系商家客服找回</p></div>'+
+    '<div class="owrap">'+
+    '<div class="oinrow"><input id="oqIn" placeholder="请输入订单号/联系方式" autocomplete="off" value="'+esc(el.getAttribute('data-q')||'')+'"><button id="oqGo"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>查询订单</button></div>'+
+    '<div class="ocache" id="oqCache" style="'+(hist.length?'':'display:none')+'"><span>浏览器缓存</span>'+hist.map(function(x){return '<b data-q="'+esc(x)+'">'+esc(x)+'</b>'}).join('')+'<i id="oqClear">×</i></div>'+
+    '<div id="oqRes"></div>'+
+    '<div class="onote">温馨提示：买家需在购买后及时查询订单并保存好卡密；本页面支持跨店铺查询，任意店铺的订单号都能在这里查到。</div>'+
+    '<div class="owarm"><div class="wt"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#f08a00" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.1"/></svg>温馨提示</div><div class="wc">若购买的商品出现质量问题，<u>请务必在当日查询订单并投诉</u>，否则后果自负！</div></div>'+
+    '</div>';
+  el.innerHTML=h;
+  document.getElementById('oqBk').onclick=oqClose;
+  var inEl=document.getElementById('oqIn');
+  function go(){var q=(inEl.value||'').trim();if(!q){toast('请输入订单号/联系方式');return}oqSearch(q)}
+  document.getElementById('oqGo').onclick=go;
+  inEl.onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13)go()};
+  var cw=document.getElementById('oqCache');
+  if(cw)cw.onclick=function(e){
+    if(e.target.id==='oqClear'){oqSetHist([]);oqDrawSearch();return}
+    var b=e.target.closest('b[data-q]');if(!b)return;inEl.value=b.getAttribute('data-q');go();
+  };
+  if(el.getAttribute('data-q'))go();
+}
+function oqMerge(rows){
+  var map={};
+  rows.forEach(function(r){
+    var d=r.data||{},k=r.k||'';
+    var no=d.no||k.replace(/^(payok_|payo_|pay_)/,'');
+    var paid=(k.indexOf('payok_')===0)||d.st==='ok'||d.st==='paid'||d.st==='done'||d.st==='success';
+    var o={no:no,name:d.name||d.productName||d.goods||'',price:(d.price!=null?Number(d.price):(d.amount!=null?Number(d.amount):(d.money!=null?Number(d.money):0))),
+      pay:d.pay||'',contact:d.contact||'',t:d.t||d.time||d.createdAt||'',paidAt:d.paidAt||'',key:d.key||'',paid:paid,shopId:d.shop||d.shopId||'',
+      type:d.type||'card',content:d.content||null};
+    var ex=map[no];
+    if(!ex||(o.paid&&!ex.paid)||(o.paid===ex.paid&&o.key&&!ex.key))map[no]=o;
+  });
+  return Object.keys(map).map(function(k){return map[k]});
+}
+function oqFind(q,cb){
+  var hd={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
+  var qe=encodeURIComponent(q);
+  var u1=SB_URL+'?select=k,data&or=(k.eq.payok_'+qe+',k.eq.payo_'+qe+',k.eq.pay_'+qe+',k.eq.'+qe+')&limit=20';
+  fetch(u1,{headers:hd}).then(function(r){return r.ok?r.json():Promise.reject(new Error('http '+r.status))}).then(function(rows){
+    rows=Array.isArray(rows)?rows:[];
+    if(rows.length){cb(oqMerge(rows));return}
+    var p1=fetch(SB_URL+'?select=k,data&k=like.payok_*&limit=500',{headers:hd}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
+    var p2=fetch(SB_URL+'?select=k,data&k=like.payo_*&limit=500',{headers:hd}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
+    Promise.all([p1,p2]).then(function(arrs){
+      var all=(arrs[0]||[]).concat(arrs[1]||[]);
+      all=all.filter(function(r){var d=r.data||{};return String(d.contact||'').toLowerCase()===q.toLowerCase()});
+      cb(oqMerge(all));
+    }).catch(function(){cb(null)});
+  }).catch(function(){cb(null)});
+}
+function oqSearch(q){
+  oqSetHist([q].concat(oqGetHist().filter(function(x){return x!==q})).slice(0,5));
+  var cw=document.getElementById('oqCache');if(cw)cw.style.display='';
+  var res=document.getElementById('oqRes');res.innerHTML='<div class="odet-empty">正在查询…</div>';
+  oqFind(q,function(rows){
+    if(!res)return;
+    if(rows===null){res.innerHTML='<div class="odet-empty">网络有点慢，请稍后再试</div>';return}
+    if(!rows.length){res.innerHTML='<div class="odet-empty">没有查到订单，请检查订单号或联系方式</div>';return}
+    _oqRows=rows;
+    res.innerHTML=rows.map(function(o,i){
+      return '<div class="ocard" data-i="'+i+'"><div class="oc-top"><b>'+esc(o.no)+'</b><span class="ost'+(o.paid?'':' wait')+'">'+(o.paid?'已付款':'未支付')+'</span></div>'+
+        '<div class="oc-name">'+esc(o.name||'订单商品')+'</div>'+
+        '<div class="oc-bot"><span class="price">'+(o.price>0?('¥'+yuan(o.price)):'免费')+'</span><span class="oc-view">'+(o.paid?(o.type==='res'?'查看内容':'查看卡密'):'查看订单')+' ›</span></div></div>';
+    }).join('');
+    res.onclick=function(e){var c=e.target.closest('.ocard');if(!c)return;var o=_oqRows[+c.getAttribute('data-i')];if(o)oqDetail(o)};
+  });
+}
+function oqSeller(id,cb){
+  if(!id){cb(null);return}
+  var hd={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
+  fetch(SB_URL+'?select=k,data&k=eq.'+encodeURIComponent(id),{headers:hd}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+    var d=rows&&rows[0]&&rows[0].data;
+    if(!d){cb(null);return}
+    cb({id:id,name:d.name||'',slug:d.slug||'',avatar:d.avatar||'',contact:d.contact||{},usage:d.usage||d.desc||''});
+  }).catch(function(){cb(null)});
+}
+function oqDetail(o){
+  var el=oqPageEl();
+  el.innerHTML='<div class="opbar"><button class="bk" id="odBk">&#8249;</button><div class="tt">'+(o.paid?'订单卡密':'订单详情')+'</div></div><div class="owrap" id="odBody"><div class="odet-empty">加载中…</div></div>';
+  el.scrollTop=0;
+  document.getElementById('odBk').onclick=function(){oqDrawSearch()};
+  oqSeller(o.shopId,function(seller){
+    var body=document.getElementById('odBody');if(!body)return;
+    if(o.paid)oqDrawPaid(o,seller,body);else oqDrawWait(o,seller,body);
+  });
+}
+function oqDrawWait(o,seller,body){
+  var av=seller&&seller.avatar?('<img src="'+esc(seller.avatar)+'" alt="" onerror="this.style.display=\'none\'">'):('<span class="ava0">'+esc((seller&&seller.name||'店').slice(0,1))+'</span>');
+  var h='<div class="odcard"><div class="odt"><span class="ico">≡</span>订单信息</div>'+
+    '<div class="odrow"><span>卖家信息</span><b class="odseller" id="odSeller">'+av+esc((seller&&seller.name)||'查看店铺')+' &#8250;</b></div>'+
+    oqRow('订单编号',o.no)+oqRow('下单时间',oqFmtT(o.t))+oqRow('支付时间',o.paidAt?oqFmtT(o.paidAt):'')+oqRow('订单金额',(o.price>0?('¥'+yuan(o.price)):'免费'))+
+    '</div>'+
+    '<div class="odcard"><div style="font-size:13px;color:#888;line-height:1.8">该订单还未支付，支付完成后可在这里查看订单卡密。</div></div>';
+  body.innerHTML=h;
+  var se=document.getElementById('odSeller');
+  if(se)se.onclick=function(){if(seller&&seller.slug)location.href='https://manhualupro.github.io/shop/'+encodeURIComponent(seller.slug);else toast('没有找到卖家店铺')};
+}
+function oqDrawPaid(o,seller,body){
+  var keys=String(o.key||'').split(/\r?\n/).filter(function(x){return x.trim()});
+  if(!keys.length)keys=['（卡密已发放，请联系商家）'];
+  var n=keys.length;
+  var h='<div class="odcard"><div class="odt"><span class="ico">≡</span>订单信息</div>'+
+    oqRow('订单号',o.no)+oqRow('创建时间',oqFmtT(o.t))+oqRow('商品名称',o.name)+oqRow('订单金额',(o.price>0?('¥'+yuan(o.price)):'免费'))+
+    oqRow('数量','1')+'<div class="odrow"><span>订单状态</span><b><span class="ost">已付款</span></b></div></div>';
+  if(o.type!=='res'){
+    h+='<div class="odcard"><div class="odt"><span class="ico">▤</span><span>您购买的卡密 '+n+' 张，已发货 '+n+' 张</span></div>'+
+      '<div style="display:flex;gap:10px;justify-content:flex-end;margin:0 0 6px"><button class="obtn" id="odCopyAll">一键复制</button><button class="olinkbtn" id="odExport">导出卡密</button></div>'+
+      keys.map(function(k,i){return '<div class="okeybox"><div class="okeyrow"><div><div style="font-size:13px;color:#888">第'+(i+1)+'张</div><div class="k">'+esc(k)+'</div></div><button class="cp" data-k="'+i+'">复制</button></div></div>'}).join('')+
+      '</div>';
+  }
+  if(o.type==='res'&&o.content){h+='<div class="odcard"><div class="odt"><span class="ico">▤</span>付费内容</div>'+resContentHtml(o.content)+'</div>'}
+  h+='<div class="odcard"><div class="odt"><span class="ico">≡</span>使用说明</div><div style="font-size:13px;color:#555;line-height:1.8;white-space:pre-wrap">'+esc((seller&&seller.usage)||'暂无使用说明')+'</div></div>';
+  var c=(seller&&seller.contact)||{};var cr='';
+  if(c.qq)cr+='<div class="odrow"><span>QQ</span><b class="olink" data-cp="'+esc(c.qq)+'">'+esc(c.qq)+'</b></div>';
+  if(c.wechat)cr+='<div class="odrow"><span>微信</span><b class="olink" data-cp="'+esc(c.wechat)+'">'+esc(c.wechat)+'</b></div>';
+  if(c.phone)cr+='<div class="odrow"><span>电话</span><b class="olink" data-cp="'+esc(c.phone)+'">'+esc(c.phone)+'</b></div>';
+  if(!cr)cr=oqRow('联系方式','暂无');
+  h+='<div class="odcard"><div class="odt"><span class="ico">☏</span>商家联系方式</div>'+cr+'</div>';
+  body.innerHTML=h;
+  var all=keys.join('\n');
+  var ca=document.getElementById('odCopyAll');if(ca)ca.onclick=function(){copyText(all)};
+  var ex=document.getElementById('odExport');if(ex)ex.onclick=function(){
+    try{var blob=new Blob([all],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='卡密_'+o.no+'.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}},1500)}catch(e){toast('导出失败，请长按复制')}
+  };
+  body.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){copyText(keys[+b.getAttribute('data-k')]||'')}});
+  body.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){copyText(b.getAttribute('data-cp'))}});
+}
+function oqPageEl(){var el=document.getElementById('oqPage');if(!el){el=document.createElement('div');el.id='oqPage';el.className='opage on';document.body.appendChild(el)}return el}
+function oqClose(){ if(SID){location.href='https://manhualupro.github.io/shop/'+encodeURIComponent(SID);return} if(history.length>1){history.back();return} location.href='https://manhualupro.github.io/shop/' }
+(function(){
+  var el=oqPageEl();
+  el.setAttribute('data-q',DEFQ);
+  if(DEFQ){ try{ oqSetHist([DEFQ].concat(oqGetHist().filter(function(x){return x!==DEFQ})).slice(0,5)); }catch(e){} }
+  el.classList.add('on');
+  oqDrawSearch();
+})();
+</script>
+</body>
+</html>
