@@ -566,8 +566,10 @@ function boot(){
   $('certs').innerHTML=BADGES.filter(function(b){return _cert[b.n]}).map(function(b){return '<img src="'+b.src+'" alt="" onerror="this.style.display=\'none\'">'}).join('');
   if(false){$('tagWrap').innerHTML='<span class="tag">卖货商家</span>'}
   var _ps=(S.plugins&&S.plugins.sales!==false);
+  var _pb=(S.plugins&&S.plugins.bond===true);
   $('cnt').innerHTML='<div class="cn"><b>'+(S.prods||[]).length+'</b><span>商品</span></div>'+
-    (_ps?'<div class="cn"><b>'+(Number(S.sales)||0)+'</b><span>成交</span></div>':'');
+    (_ps?'<div class="cn"><b>'+(Number(S.sales)||0)+'</b><span>成交</span></div>':'')+
+    (_pb?'<div class="cn"><b>'+yuan(Number(S.bond)||0)+'元</b><span>保证金</span></div>':'');
   var rem=(S.prods||[]).reduce(function(a,p){return a+(p.keys||[]).length},0);
   var rl=document.querySelector('.sec .rem');if(rl)rl.textContent=rem;
   if(S.notice){$('notice').style.display='';$('notice').textContent=S.notice}else{$('notice').style.display='none'}
