@@ -1129,7 +1129,7 @@ function oqSearch(q){
     res.innerHTML=rows.map(function(o,i){
       return '<div class="ocard" data-i="'+i+'"><div class="oc-top"><b>'+esc(o.no)+'</b><span class="ost'+(o.paid?'':' wait')+'">'+(o.paid?'已付款':'未支付')+'</span></div>'+
         '<div class="oc-name">'+esc(o.name||'订单商品')+'</div>'+
-        '<div class="oc-bot"><span class="price">'+(o.price>0?('¥'+yuan(o.price)):'免费')+'</span><span class="oc-view">'+(o.paid?'查看卡密':'查看订单')+' ›</span></div></div>';
+        '<div class="oc-bot"><span class="price">'+(o.price>0?('¥'+yuan(o.price)):'免费')+'</span><span class="oc-view">'+(o.paid?(o.type==='res'?'查看内容':'查看卡密'):'查看订单')+' ›</span></div></div>';
     }).join('');
     res.onclick=function(e){var c=e.target.closest('.ocard');if(!c)return;var o=_oqRows[+c.getAttribute('data-i')];if(o)oqDetail(o)};
   });
