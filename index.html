@@ -60,6 +60,10 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .main{flex:1;padding:2px 16px 110px;position:relative;z-index:3;background:#fff}
 .sec{position:relative;display:inline-block;margin:6px 0 14px;font-size:15px;font-weight:800;color:#2f6df6}
 .sec::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;border-radius:2px;background:#2f6df6}
+.secTabs{display:flex;align-items:flex-end;gap:24px}
+.sec.t2{color:#9aa3b2;cursor:pointer}
+.sec.t2::after{display:none}
+.sec[data-t]{cursor:pointer}
 .chips{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
 .chip{position:relative;display:flex;align-items:center;gap:8px;min-width:0;flex:0 0 auto;padding:9px 14px;border-radius:14px;
   background:#f2f4f8;color:#22262f;cursor:pointer;border:0;text-align:left;font-family:inherit}
@@ -361,6 +365,7 @@ body.b2body{background:#f4f6fa}
     <div class="links" id="links"></div>
   </div>
   <div class="main">
+    <div class="secTabs" id="secTabs"><div class="sec" id="secTab" data-t="card">卡密</div></div>
     <div class="chips" id="chips"></div>
     <div class="sec2">选择商品</div>
     <div id="goods"></div>
@@ -695,10 +700,7 @@ function renderChips(){
   var hasRes=(S.prods||[]).some(isRes);
   var matchType=function(p){return resTab==='res'?isRes(p):!isRes(p)};
   if(!_pa&&curCat==='__all'&&(S.cats||[]).length)curCat=S.cats[0].id;
-  var h='<div class="rtabs">'+
-    '<button class="rtab'+(resTab==='card'?' on':'')+'" data-t="card">卡密</button>'+
-    (hasRes?'<button class="rtab'+(resTab==='res'?' on':'')+'" data-t="res">知识</button>':'')+
-    '</div>';
+  var h='';
   if(_pa)h+='<button class="chip'+(curCat==='__all'?' on':'')+'" data-c="__all"><span class="cx"><b>全部</b></span></button>';
   (S.cats||[]).forEach(function(c){
     var n=(S.prods||[]).filter(function(p){return p.catId===c.id&&matchType(p)}).length;
@@ -709,9 +711,14 @@ function renderChips(){
       '</button>';
   });
   if(!h)h='<div class="empty">还没有分类</div>';
+  var _on=(resTab==='res'&&hasRes)?'res':'card';
+  var stb=document.getElementById('secTabs');
+  if(stb){
+    stb.innerHTML='<div class="sec'+(_on==='card'?'':' t2')+'" data-t="card">卡密</div>'+(hasRes?'<div class="sec'+(_on==='res'?'':' t2')+'" data-t="res">知识</div>':'');
+    stb.onclick=function(e){var t=e.target.closest('.sec');if(!t)return;var v=t.getAttribute('data-t');if(v&&v!==resTab){resTab=v;renderChips();}};
+  }
   $('chips').innerHTML=h;
   $('chips').onclick=function(e){
-    var tb=e.target.closest('.rtab');if(tb){resTab=tb.getAttribute('data-t');renderChips();return}
     var b=e.target.closest('.chip');if(!b)return;
     curCat=b.getAttribute('data-c');renderChips();
   };
@@ -1222,6 +1229,28 @@ function setupMusic(){
   $('ball').onclick=function(){$('player').classList.add('on');$('ball').style.display='none';if(!audio.src)next();else{audio.play().catch(function(){next()})}};
   $('mClose').onclick=function(){$('player').classList.remove('on');$('ball').style.display='flex'};
 }
+</script>
+<script>
+/* 在漫花鹿 Pro App 内在线访问店铺页时：左上角液态玻璃返回按钮 */
+(function(){
+  try{
+    if(!window.MHL)return;
+    function addBack(){
+      if(document.getElementById('mhlBack'))return;
+      var b=document.createElement('button');b.id='mhlBack';b.type='button';b.setAttribute('aria-label','返回');
+      b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c66e8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>返回</span>';
+      b.style.cssText='position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:99998;height:40px;padding:0 16px 0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 6px 18px rgba(20,40,80,.22),inset 0 1px 0 rgba(255,255,255,.8);display:flex;align-items:center;gap:3px;color:#1c66e8;font-size:15px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent';
+      b.addEventListener('click',function(ev){
+        ev.preventDefault();ev.stopPropagation();
+        try{ if(window.history&&history.length>1){history.back();return;} }catch(e){}
+        try{ if(window.MHL&&window.MHL.back){MHL.back();return;} }catch(e){}
+        try{ location.href='file:///android_asset/index.html'; }catch(e){}
+      });
+      document.body.appendChild(b);
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBack);else addBack();
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
