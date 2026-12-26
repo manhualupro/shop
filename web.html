@@ -40,6 +40,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 .auth-app .tx b{display:block;color:#22304a;font-size:13.5px;font-weight:800}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,18px);background:rgba(28,36,52,.92);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.ltabs{display:flex;gap:6px;background:#eef1f7;border-radius:14px;padding:4px;margin-bottom:14px}
+.ltab{flex:1;height:38px;border:0;border-radius:11px;background:transparent;font-size:14px;font-weight:700;color:#7b8499;font-family:inherit}
+.ltab.on{background:#fff;color:#2f6df6;box-shadow:0 4px 12px rgba(47,109,246,.16)}
+#barIcon{cursor:pointer}
 .awmask{position:fixed;left:0;right:0;top:0;bottom:0;z-index:98;background:rgba(14,20,32,.46);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);display:flex;align-items:flex-end;justify-content:center}
 .awbox{width:100%;max-width:520px;background:rgba(255,255,255,.97);border-radius:26px 26px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -12px 40px rgba(20,30,60,.24);animation:awup .26s ease}
 @keyframes awup{from{transform:translateY(26px);opacity:.55}to{transform:none;opacity:1}}
@@ -184,7 +188,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 </head>
 <body>
 
-<audio id="au" preload="none"></audio>
+<audio id="bgm" preload="none"></audio>
 
 <div id="login">
   <div class="auth">
@@ -193,18 +197,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
     <div class="brand-h1">漫花鹿 Pro</div>
     <div class="brand-sub">MANHUALA PRO · 网页版</div>
     <div class="auth-card">
-      <div class="field"><label class="label">用户名或邮箱</label>
-        <input class="input" id="au" placeholder="用户名 / 邮箱" autocomplete="username"></div>
-      <div class="field"><label class="label">密码</label>
-        <input class="input" id="ap" type="password" placeholder="请输入密码" autocomplete="current-password"></div>
-      <button class="btn" id="doLogin">登 录</button>
-      <button class="btn ghost" id="toReg">没有账号？注册新账号</button>
-      <div class="field" style="margin-top:14px"><label class="label">邮箱验证码登录</label>
-        <input class="input" id="ce" placeholder="邮箱地址" inputmode="email"></div>
-      <div class="field" style="display:flex;gap:8px">
-        <input class="input" id="cc" placeholder="6 位验证码" style="flex:1 1 auto" inputmode="numeric">
-        <button class="btn" id="sendCode" style="width:auto;padding:0 14px">获取</button></div>
-      <button class="btn ghost" id="doCode">验证码登录</button>
+      <div class="ltabs">
+        <button class="ltab on" id="ltPwd" type="button">密码登录</button>
+        <button class="ltab" id="ltMail" type="button">邮箱登录</button>
+      </div>
+      <div id="panePwd">
+        <div class="field"><label class="label">用户名或邮箱</label>
+          <input class="input" id="au" placeholder="用户名 / 邮箱" autocomplete="username"></div>
+        <div class="field"><label class="label">密码</label>
+          <input class="input" id="ap" type="password" placeholder="请输入密码" autocomplete="current-password"></div>
+        <button class="btn" id="doLogin">登 录</button>
+        <button class="btn ghost" id="toReg">没有账号？注册新账号</button>
+      </div>
+      <div id="paneMail" style="display:none">
+        <div class="field"><label class="label">邮箱地址</label>
+          <input class="input" id="ce" placeholder="填注册时绑定的邮箱" inputmode="email" autocomplete="email"></div>
+        <div class="field" style="display:flex;gap:8px">
+          <input class="input" id="cc" placeholder="6 位验证码" style="flex:1 1 auto" inputmode="numeric">
+          <button class="btn" id="sendCode" style="width:auto;padding:0 14px">获取验证码</button></div>
+        <button class="btn" id="doCode">邮箱登录</button>
+        <div class="note" style="text-align:center;margin-top:10px;font-size:12.5px;color:#8a93a6">还没绑定邮箱？先用「密码登录」进 APP，在设置里绑定邮箱</div>
+      </div>
     </div>
     <div id="pubAnn"></div>
     <div class="auth-badges"><span>液态玻璃</span><span>自助开店</span><span>卡密发货</span></div>
@@ -221,7 +234,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
   <div class="topbar">
     <img class="lg-ico" id="barIcon" src="appicon.png" alt="">
     <div class="tt"><div class="n1" id="barName">漫花鹿 Pro</div><div class="n2" id="barSub">网页版 · 与 APP 同步</div></div>
-    <div class="vpill" id="pgVer">v1.8.99</div>
+    <div class="vpill" id="pgVer">v1.8.100</div>
   </div>
   <div id="pages"></div>
   <div class="player" id="player">
@@ -247,7 +260,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 <div class="upd" id="upd">
   <div class="upd-card">
     <h3>发现新版本</h3>
-    <div class="uv" id="updV">最新版本 1.8.99</div>
+    <div class="uv" id="updV">最新版本 1.8.100</div>
     <div class="ut" id="updT"></div>
     <div class="ub">
       <a class="ub-dl" id="updDl" href="#" target="_blank" rel="noopener">下载 APK 正式版</a>
@@ -256,13 +269,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
   </div>
 </div>
 <input type="file" id="bgFile" accept="image/*" style="display:none">
+<input type="file" id="avaFile" accept="image/*" style="display:none">
 
 <script>
 var CLOUD='https://manhualu-cloud.netlify.app';
 var SBR='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1/shop';
 var SBK='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
 var PUB='https://manhualupro.github.io/shop/';
-var CUR={ver:'1.8.99',apk:'https://aka.doubaocdn.com/s/rh4UoJjU4A',note:'1.8.99：网页版点「使用漫花鹿Pro 授权登录」会跳到 APP 弹出授权页，授权后网页自动登录。'};
+var CUR={ver:'1.8.100',apk:'https://aka.doubaocdn.com/s/rh4UoJjU4A',note:'1.8.99：网页版点「使用漫花鹿Pro 授权登录」会跳到 APP 弹出授权页，授权后网页自动登录。'};
 var DB=null,S=null,SHOPID='',TAB='home',CAT='all',LOADED=false;
 var MSG=[];
 function $(i){return document.getElementById(i)}
@@ -293,6 +307,14 @@ function login(u,p){
     toast('登录成功，正在同步店铺…');
     enterApp();
   }).catch(function(){toast('网络不通，稍后再试')});
+}
+$('ltPwd').onclick=function(){setLoginMode('pwd')};
+$('ltMail').onclick=function(){setLoginMode('mail')};
+function setLoginMode(m){
+  $('ltPwd').classList.toggle('on',m==='pwd');
+  $('ltMail').classList.toggle('on',m==='mail');
+  $('panePwd').style.display=(m==='pwd')?'':'none';
+  $('paneMail').style.display=(m==='mail')?'':'none';
 }
 $('doLogin').onclick=function(){login($('au').value,$('ap').value)};
 $('ap').addEventListener('keydown',function(e){if(e.key==='Enter')login($('au').value,$('ap').value)});
@@ -325,74 +347,143 @@ function awBtn(txt,cls,fn){
   var b=document.createElement('button');b.className='btn '+(cls||'');b.style.marginTop='10px';b.textContent=txt;
   b.onclick=function(e){e.preventDefault();e.stopPropagation();fn()};return b;
 }
+function authRidSave(rid){ try{localStorage.setItem('mhl_web_auth',JSON.stringify({rid:rid,at:Date.now()}))}catch(e){} }
+function authRidGet(){ try{var o=JSON.parse(localStorage.getItem('mhl_web_auth')||'null'); if(o&&o.rid&&Date.now()-(o.at||0)<15*60*1000)return o.rid}catch(e){} return '' }
+function authRidClear(){ try{localStorage.removeItem('mhl_web_auth')}catch(e){} }
+
 function authOverlay(rid,mode){
   var old=document.getElementById('awMask'); if(old)old.remove();
   var m=document.createElement('div');m.id='awMask';m.className='awmask';
-  var t1='正在打开漫花鹿Pro…',t2='请稍等，跳过去后点「授权登录」就完成';
-  if(mode==='needlog'){t1='漫花鹿Pro 还没登录账号';t2='请先在 APP 里登录你的账号，然后回这里点「重新授权」';}
-  if(mode==='deny'){t1='已取消授权';t2='网页版需要用漫花鹿Pro 账号授权才能登录';}
+  var t1='正在打开漫花鹿Pro…',t2='跳到 APP 后点「同意」，网页版就自动登录';
+  if(mode==='needlog'){t1='漫花鹿Pro 还没登录账号';t2='请先在 APP 里登录你的账号，然后回这里点「再打开一次」';}
+  if(mode==='wait'){t1='正在确认授权结果…';t2='刚在 APP 里点了同意的话，这里会自动进入网页版';}
+  if(mode==='deny'){t1='已不同意';t2='网页版需要用漫花鹿Pro 账号授权才能登录';}
   m.innerHTML='<div class="awbox">'+
-    '<div class="awspin"></div>'+
+    (mode==='deny'?'':'<div class="awspin"></div>')+
     '<div class="awt1">'+t1+'</div><div class="awt2">'+t2+'</div>'+
     '<div id="awBtns"></div></div>';
   document.body.appendChild(m);
   var box=m.querySelector('#awBtns');
-  box.appendChild(awBtn('再打开一次漫花鹿Pro','',function(){try{location.href='manhualupro://auth?rid='+rid}catch(e){}try{location.href='intent://auth?rid='+rid+'#Intent;package=com.manhualu.pro;scheme=manhualupro;end'}catch(e){}}));
+  if(mode==='deny'){
+    box.appendChild(awBtn('重新授权','',function(){startAuth()}));
+    box.appendChild(awBtn('关闭','ghost',function(){awClose();authRidClear();window.__rid=null;}));
+    return;
+  }
+  box.appendChild(awBtn('再打开一次漫花鹿Pro','',function(){goApp(rid)}));
   box.appendChild(awBtn('我还没装，去下载 APP','ghost',function(){window.open('download.html','_blank')}));
-  box.appendChild(awBtn('取消','ghost',function(){awClose();try{fetch(SBR,{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{k:'webauth_'+rid,data:{st:'deny',rid:rid,at:Date.now()}}])}).catch(function(){})}catch(e){}}));
+  box.appendChild(awBtn('取消','ghost',function(){
+    awClose();authRidClear();window.__rid=null;
+    if(window.__iv){clearInterval(window.__iv);window.__iv=null}
+  }));
+}
+function goApp(rid){
+  try{var a=document.createElement('a');a.href='manhualupro://auth?rid='+rid;a.style.display='none';document.body.appendChild(a);a.click();
+    setTimeout(function(){try{a.remove()}catch(e){}},1200);}catch(e){}
+  try{location.href='intent://auth?rid='+rid+'#Intent;package=com.manhualu.pro;scheme=manhualupro;end'}catch(e){}
+}
+function authSuccess(d){
+  if(window.__iv){clearInterval(window.__iv);window.__iv=null}
+  window.__rid=null; authRidClear(); awClose();
+  setAcc({user:d.user,token:d.tok,at:Date.now()});
+  toast('网页版登录完成，正在进入…');
+  setTimeout(function(){enterApp()},300);
 }
 function pollAuth(rid){
-  if(window.__iv)clearInterval(window.__iv);
+  if(window.__iv){clearInterval(window.__iv);window.__iv=null}
+  window.__rid=rid;
   window.__iv=setInterval(function(){
     if(window.__rid!==rid)return;
     sbGet('webauth_'+rid).then(function(d){
       if(!d||!d.st||window.__rid!==rid)return;
-      if(d.st==='ok'){
-        clearInterval(window.__iv);window.__iv=null;window.__rid=null;
-        awClose();
-        setAcc({user:d.user,token:d.tok,at:Date.now()});
-        toast('授权登录完成，正在进入…');
-        setTimeout(function(){enterApp()},300);
-      }else if(d.st==='needlog'){
-        if(!document.getElementById('awMask')||document.getElementById('awMask').dataset.m!=='needlog'){
-          authOverlay(rid,'needlog');
-          var mm=document.getElementById('awMask');if(mm)mm.dataset.m='needlog';
-        }
-      }else if(d.st==='deny'){awClose();}
+      if(d.st==='ok'){authSuccess(d)}
+      else if(d.st==='needlog'){
+        var o=document.getElementById('awMask');
+        if(!o||o.dataset.m!=='needlog'){authOverlay(rid,'needlog');var mm=document.getElementById('awMask');if(mm)mm.dataset.m='needlog';}
+      }else if(d.st==='deny'){
+        window.__rid=null;authRidClear();
+        if(window.__iv){clearInterval(window.__iv);window.__iv=null}
+        authOverlay(rid,'deny');
+      }
     }).catch(function(){});
   },1500);
-  setTimeout(function(){if(window.__iv){clearInterval(window.__iv);window.__iv=null;}},120000);
+  setTimeout(function(){if(window.__iv){clearInterval(window.__iv);window.__iv=null}},120000);
 }
 function startAuth(){
   var rid='r'+Date.now()+''+Math.floor(Math.random()*900);
-  window.__rid=rid;
   clearAcc();
+  authRidSave(rid);
   try{fetch(SBR,{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},
-    body:JSON.stringify([{k:'webauth_'+rid,data:{st:'wait',rid:rid,at:Date.now()}}])}).catch(function(){})}catch(e){}
+    body:JSON.stringify([{k:'webauth_'+rid,data:{st:'wait',rid:rid,at:Date.now(),ret:location.href}}])}).catch(function(){})}catch(e){}
   authOverlay(rid,'open');
-  setTimeout(function(){
-    try{var a=document.createElement('a');a.href='manhualupro://auth?rid='+rid;a.style.display='none';document.body.appendChild(a);a.click();
-      setTimeout(function(){try{a.remove()}catch(e){}},1200);}catch(e){}
-    try{location.href='intent://auth?rid='+rid+'#Intent;package=com.manhualu.pro;scheme=manhualupro;end'}catch(e){}
-  },120);
+  setTimeout(function(){goApp(rid)},150);
   pollAuth(rid);
 }
 document.addEventListener('visibilitychange',function(){
-  if(document.hidden)return;
-  if(window.__rid){
-    var r=window.__rid;
-    sbGet('webauth_'+r).then(function(d){
-      if(!d||!d.st||window.__rid!==r)return;
-      if(d.st==='ok'){clearInterval(window.__iv);window.__iv=null;window.__rid=null;awClose();
-        setAcc({user:d.user,token:d.tok,at:Date.now()});toast('授权登录完成，正在进入…');setTimeout(function(){enterApp()},300);}
-      else if(d.st==='needlog'){authOverlay(r,'needlog');var mm=document.getElementById('awMask');if(mm)mm.dataset.m='needlog';}
-    }).catch(function(){});
-  }
+  if(document.hidden||!window.__rid)return;
+  var r=window.__rid;
+  sbGet('webauth_'+r).then(function(d){
+    if(!d||!d.st||window.__rid!==r)return;
+    if(d.st==='ok')authSuccess(d);
+    else if(d.st==='needlog'){authOverlay(r,'needlog');var mm=document.getElementById('awMask');if(mm)mm.dataset.m='needlog';}
+    else if(d.st==='deny'){window.__rid=null;authRidClear();if(window.__iv){clearInterval(window.__iv);window.__iv=null}authOverlay(r,'deny');}
+  }).catch(function(){});
 });
 $('authRow').onclick=function(e){e.preventDefault();startAuth()};
 $('authBtn').onclick=function(e){e.preventDefault();e.stopPropagation();startAuth()};
 
 /* ============ 进入应用 ============ */
+/* ============ 云同步（头像 / 背景，与手机 APP 同一个云端数据库） ============ */
+function cloudEdit(fn,cb){
+  var a=acc(); if(!a||!a.token){cb&&cb(false,'no_token');return}
+  cFetch('/data',{headers:{'X-Token':a.token}}).then(function(d){
+    var db=null; try{db=JSON.parse((d&&d.data)||'')}catch(e){}
+    if(!db||!db.users){cb&&cb(false,'no_data');return}
+    var r=fn(db); if(r===false){cb&&cb(false,'abort');return}
+    var j=JSON.stringify(db);
+    if(j.length>880000){cb&&cb(false,'too_big');return}
+    cFetch('/data',{method:'POST',headers:{'Content-Type':'application/json','X-Token':a.token},body:JSON.stringify({data:j})})
+      .then(function(x){ if(x&&x.ok){DB=db;cb&&cb(true)}else cb&&cb(false,'save') })
+      .catch(function(){cb&&cb(false,'net')});
+  }).catch(function(){cb&&cb(false,'net')});
+}
+function keyOfDB(db){
+  var a=acc(); if(!a||!a.user||!db||!db.users)return '';
+  var k=String(a.user); if(db.users[k])return k;
+  var kl=k.toLowerCase(); if(db.users[kl])return kl;
+  var f=''; Object.keys(db.users).forEach(function(x){ if(!f&&String(db.users[x].name||'').toLowerCase()===kl)f=x });
+  return f;
+}
+function myKey(){ return keyOfDB(DB) }
+function myUser(){ var k=myKey(); return (k&&DB&&DB.users)?DB.users[k]:null }
+function myAvatar(){
+  var u=myUser(); if(u&&u.avatar)return u.avatar;
+  if(S&&S.avatar)return S.avatar;
+  return '';
+}
+function syncBarAvatar(){
+  var el=$('barIcon'); if(!el)return;
+  var a=myAvatar(); el.src=a||'appicon.png';
+}
+function applyCloudPrefs(){
+  try{ syncBarAvatar(); }catch(e){}
+  try{
+    var cbg=(DB&&DB.settings&&DB.settings.bg)||'';
+    if(cbg&&cbg.indexOf('data:image')===0){
+      if(localStorage.getItem('mhl_web_bg')!==cbg) localStorage.setItem('mhl_web_bg',cbg);
+    }
+  }catch(e){}
+  applyBg();
+}
+function compressImg(img,max,limit){
+  var w=img.width,h=img.height;
+  if(w>max||h>max){var k=Math.min(max/w,max/h);w=Math.round(w*k);h=Math.round(h*k)}
+  var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  cv.getContext('2d').drawImage(img,0,0,w,h);
+  var q=0.82,url=cv.toDataURL('image/jpeg',q);
+  while(url.length>limit&&q>0.4){q-=0.1;url=cv.toDataURL('image/jpeg',q)}
+  return url;
+}
+
 function enterApp(){
   $('login').style.display='none';
   $('app').classList.add('on');
@@ -411,6 +502,7 @@ function loadData(){
     p1=cFetch('/data',{headers:{'X-Token':a.token}}).then(function(d){
       var db=null;try{db=JSON.parse((d&&d.data)||'')}catch(e){}
       if(db&&db.shops)DB=db;
+      try{applyCloudPrefs()}catch(e){}
       var u=(DB&&DB.users&&DB.users[String(a.user||'').toLowerCase()])||null;
       var sid=(u&&u.shopId)||'';
       if(!sid&&DB&&DB.shops){var ks=Object.keys(DB.shops);if(ks.length)sid=ks[0];}
@@ -436,7 +528,7 @@ function renderAll(){
   var name=(S&&S.name)||'漫花鹿 Pro';
   $('barName').textContent=name;
   $('barSub').textContent=(S&&S.slug?('店铺 '+S.slug):'网页版 · 与 APP 同步');
-  if(S&&S.avatar)$('barIcon').src=S.avatar;
+  syncBarAvatar();
   $('pgVer').textContent='v'+CUR.ver;
   go(TAB);
 }
@@ -497,12 +589,16 @@ function renderHome(){
 }
 function pubUrl(){return PUB+encodeURIComponent((S&&S.slug)||SHOPID||'')+(SHOPID?('?s='+encodeURIComponent(SHOPID)):'')}
 function loadAnn(){
-  fetch(CLOUD+'/pub',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-    var el=$('homeAnn');if(!el)return;
-    if(j&&j.notice){el.innerHTML=esc(j.notice).replace(/\n/g,'<br>');}
-    else el.textContent='暂时没有公告，店主在 APP 里发布后会同步到这里。';
+  var el=$('homeAnn'); if(!el) return;
+  var show=function(t){ el.innerHTML=esc(t).replace(/\n/g,'<br>'); };
+  var sNotice=(S&&S.notice)?String(S.notice).trim():'';
+  sbGet('chan-cfg').then(function(d){
+    var n=((d&&d.notice)||'').trim();
+    if(n) show(n);
+    else if(sNotice) show(sNotice);
+    else el.textContent='暂时没有公告，店主在后台发布后会同步到这里。';
   }).catch(function(){
-    var el=$('homeAnn');if(el)el.textContent='公告读取失败，稍后下拉刷新。';
+    if(sNotice) show(sNotice); else el.textContent='暂时没有公告。';
   });
 }
 
@@ -611,12 +707,12 @@ function setPlayerUI(){
   $('pArtist').textContent=s?((s.artist||[]).join(' / ')||'未知歌手'):'点歌曲开始播放';
   var cov=httpx(s&&s.cover)||songPic(s&&s.pic_id);
   $('pCv').innerHTML=cov?'<img src="'+esc(cov)+'" style="width:100%;height:100%;border-radius:12px;object-fit:cover" onerror="this.parentNode.innerHTML=\'♪\'">':'♪';
-  $('pPlay').textContent=$('au').paused?'▶':'❚❚';
+  $('pPlay').textContent=$('bgm').paused?'▶':'❚❚';
 }
 function playSong(i){
   var s=MQ.res[i];if(!s)return;
   MQ.idx=i;MQ.song=s;mSave();
-  var au=$('au');
+  var au=$('bgm');
   au.src=songUrl(s.id);
   var p=au.play();
   if(p&&p.catch)p.catch(function(){toast('这首歌暂时没有可用音源，换一首吧');});
@@ -629,26 +725,26 @@ document.addEventListener('click',function(e){
   if(s){playSong(Number(s.getAttribute('data-song')));return}
 });
 $('pPlay').onclick=function(){
-  var au=$('au');
+  var au=$('bgm');
   if(!MQ.song){if(MQ.res.length)playSong(0);else{toast('先搜索一首歌');go('music')}return}
   if(!au.src){au.src=songUrl(MQ.song.id)}
   if(au.paused){au.play().catch(function(){toast('音源不可用，换一首吧')})}else{au.pause()}
 };
 $('pNext').onclick=function(){if(MQ.res.length)playSong((MQ.idx+1)%MQ.res.length)};
 $('pPrev').onclick=function(){if(MQ.res.length)playSong((MQ.idx-1+MQ.res.length)%MQ.res.length)};
-$('au').addEventListener('timeupdate',function(){
+$('bgm').addEventListener('timeupdate',function(){
   var au=this;if(!au.duration)return;
   $('pBar').style.width=(au.currentTime/au.duration*100).toFixed(1)+'%';
 });
-$('au').addEventListener('play',function(){$('pPlay').textContent='❚❚'});
-$('au').addEventListener('pause',function(){$('pPlay').textContent='▶'});
-$('au').addEventListener('ended',function(){if(MQ.res.length)playSong((MQ.idx+1)%MQ.res.length)});
+$('bgm').addEventListener('play',function(){$('pPlay').textContent='❚❚'});
+$('bgm').addEventListener('pause',function(){$('pPlay').textContent='▶'});
+$('bgm').addEventListener('ended',function(){if(MQ.res.length)playSong((MQ.idx+1)%MQ.res.length)});
 
 /* ============ 设置（只有更换背景图） ============ */
 function renderSet(){
   var hasBg=!!localStorage.getItem('mhl_web_bg');
   $('pages').innerHTML='<div class="card"><div class="card-h">更换背景图</div>'+
-    '<div class="tx-block" style="color:#8a93a6">选一张本地图片作为网页背景，只保存在这台设备上，不会上传。</div>'+
+    '<div class="tx-block" style="color:#8a93a6">选一张图片作为背景，会同步到云端，手机 APP 上也显示同一张背景。</div>'+
     '<div style="margin-top:12px"><button class="btn sm" id="pickBg">'+(hasBg?'更换背景图':'选择背景图')+'</button></div>'+
     (hasBg?'<div class="prow" style="margin-top:12px"><span>恢复默认背景</span><a class="link-a" id="resetBg" href="#">恢复</a></div>':'')+
     '</div>'+
@@ -656,30 +752,61 @@ function renderSet(){
     '<div class="prow"><span>下载 APK 正式版</span><a class="link-a" target="_blank" rel="noopener" href="'+esc(CUR.apk)+'">下载</a></div>'+
     '<div class="prow"><span>退出登录</span><a class="link-a" id="logout" href="#">退出</a></div></div>';
   $('pickBg').onclick=function(){$('bgFile').click()};
-  var rb=$('resetBg');if(rb)rb.onclick=function(e){e.preventDefault();localStorage.removeItem('mhl_web_bg');applyBg();renderSet();toast('已恢复默认背景')};
+  var rb=$('resetBg');if(rb)rb.onclick=function(e){
+    e.preventDefault();localStorage.removeItem('mhl_web_bg');applyBg();renderSet();
+    var a=acc();
+    if(a&&a.token){cloudEdit(function(db){db.settings=db.settings||{};db.settings.bg='';return true},function(ok){toast(ok?'已恢复默认背景并同步':'已恢复默认背景')})}
+    else toast('已恢复默认背景');
+  };
   $('logout').onclick=function(e){e.preventDefault();clearAcc();location.reload()};
 }
 $('bgFile').onchange=function(){
-  var f=this.files&&this.files[0];if(!f)return;
+  var f=this.files&&this.files[0];this.value='';if(!f)return;
   var fr=new FileReader();
   fr.onload=function(){
     var img=new Image();
     img.onload=function(){
       try{
-        var max=1280,w=img.width,h=img.height;
-        if(w>max||h>max){var r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r)}
-        var cv=document.createElement('canvas');cv.width=w;cv.height=h;
-        cv.getContext('2d').drawImage(img,0,0,w,h);
-        var d=cv.toDataURL('image/jpeg',0.82);
+        var d=compressImg(img,900,330000);
         localStorage.setItem('mhl_web_bg',d);
-        applyBg();renderSet();toast('背景已更换');
+        applyBg();renderSet();
+        var a=acc();
+        if(a&&a.token){
+          cloudEdit(function(db){db.settings=db.settings||{};db.settings.bg=d;return true},function(ok,why){
+            toast(ok?'背景已更换，已同步到手机端':(why==='too_big'?'背景图太大，换一张小一点的':'背景已更换（云端同步失败）'));
+          });
+        }else toast('背景已更换');
       }catch(e){toast('图片太大，换一张小一点的')}
     };
     img.onerror=function(){toast('这张图读不了，换一张')};
     img.src=fr.result;
   };
   fr.readAsDataURL(f);
-  this.value='';
+};
+$('barIcon').onclick=function(){ $('avaFile').click() };
+$('avaFile').onchange=function(){
+  var f=this.files&&this.files[0];this.value='';if(!f)return;
+  var a=acc();
+  if(!a||!a.token){toast('请先登录账号再换头像');return}
+  var fr=new FileReader();
+  fr.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var d=compressImg(img,512,160000);
+        cloudEdit(function(db){
+          var k=keyOfDB(db); if(!k)return false;
+          db.users[k].avatar=d; return true;
+        },function(ok,why){
+          if(!ok){toast(why==='no_data'?'云端还没你的账号数据，先在 APP 登录一次':'头像保存失败，稍后再试');return}
+          syncBarAvatar(); toast('头像已更新，已同步到手机端');
+        });
+      }catch(e){toast('图片太大，换一张小一点的')}
+    };
+    img.onerror=function(){toast('这张图读不了，换一张')};
+    img.src=fr.result;
+  };
+  fr.readAsDataURL(f);
 };
 function applyBg(){
   var d=null;try{d=localStorage.getItem('mhl_web_bg')}catch(e){}
@@ -711,10 +838,18 @@ $('updGo').onclick=function(){$('upd').classList.remove('on');location.reload()}
 /* ============ 启动 ============ */
 mLoad();
 (function(){
-  fetch(CLOUD+'/pub',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  sbGet('chan-cfg').then(function(j){
     var el=document.getElementById('pubAnn');
     if(el&&j&&j.notice){el.innerHTML='<b style="color:#2f6df6">进服公告</b><br>'+esc(j.notice).replace(/\n/g,'<br>');el.style.display='block';}
   }).catch(function(){});
+  try{
+    var _pend=authRidGet();
+    if(_pend&&!(acc()&&acc().token)){
+      authOverlay(_pend,'wait');
+      pollAuth(_pend);
+      sbGet('webauth_'+_pend).then(function(d){ if(d&&d.st==='ok')authSuccess(d); else if(d&&d.st==='deny'){window.__rid=null;authRidClear();if(window.__iv){clearInterval(window.__iv);window.__iv=null}authOverlay(_pend,'deny');} }).catch(function(){});
+    }else if(_pend){ authRidClear(); }
+  }catch(e){}
   var a=acc();
   if(a&&a.token&&a.user){
     var card=document.querySelector('.auth-card');
