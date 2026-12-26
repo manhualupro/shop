@@ -276,7 +276,7 @@ var CLOUD='https://manhualu-cloud.netlify.app';
 var SBR='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1/shop';
 var SBK='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
 var PUB='https://manhualupro.github.io/shop/';
-var CUR={ver:'1.8.100',apk:'https://aka.doubaocdn.com/s/rh4UoJjU4A',note:'1.8.99：网页版点「使用漫花鹿Pro 授权登录」会跳到 APP 弹出授权页，授权后网页自动登录。'};
+var CUR={ver:'1.8.101',apk:'https://aka.doubaocdn.com/s/UqTgwt8FD6',note:'1.8.101：设置里新增「用户登录日志」，显示用户手机和登录时间。'};
 var DB=null,S=null,SHOPID='',TAB='home',CAT='all',LOADED=false;
 var MSG=[];
 function $(i){return document.getElementById(i)}
@@ -295,6 +295,65 @@ function sbRows(ks){
 function acc(){try{return JSON.parse(localStorage.getItem('mhl_web_acc')||'null')}catch(e){return null}}
 function setAcc(a){localStorage.setItem('mhl_web_acc',JSON.stringify(a))}
 function clearAcc(){localStorage.removeItem('mhl_web_acc')}
+/* ============ 用户登录日志（写云端 loginlog，网页版/APP/后台共用） ============ */
+function devName(){
+  var ua=navigator.userAgent||'';
+  var m=ua.match(/Android[\s\d.]*;\s*([^;)]+?)(?:\s+Build|\))/i);
+  if(m)return m[1].replace(/\s+/g,' ').trim();
+  if(/iPhone/.test(ua))return 'iPhone';
+  if(/iPad/.test(ua))return 'iPad';
+  if(/Windows/.test(ua))return 'Windows 电脑';
+  if(/Macintosh/.test(ua))return 'Mac 电脑';
+  if(/Linux/.test(ua))return 'Linux 电脑';
+  return '未知设备';
+}
+function logLogin(u,n,src){
+  try{
+    fetch(SBR+'?select=data&k=eq.loginlog',{headers:{apikey:SBK,Authorization:'Bearer '+SBK}})
+    .then(function(r){return r.ok?r.json():[]}).then(function(rows){
+      var d=(rows&&rows[0]&&rows[0].data)||{}; var l=(d.list||[]).slice();
+      l.unshift({u:String(u||''),n:String(n||''),dv:devName(),t:Date.now(),src:src||''});
+      d.list=l.slice(0,100);
+      return fetch(SBR,{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{k:'loginlog',data:d}])});
+    }).catch(function(){});
+  }catch(e){}
+}
+function fmtT(t){
+  var d=new Date(Number(t)||0);
+  function p(x){return (x<10?'0':'')+x}
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function openLogPanel(){
+  var old=document.getElementById('logMask'); if(old)old.remove();
+  var m=document.createElement('div');m.id='logMask';
+  m.style.cssText='position:fixed;inset:0;z-index:60;background:linear-gradient(170deg,#eef4ff,#ffffff 55%);overflow:auto;padding:14px 14px 40px';
+  m.innerHTML='<div style="max-width:480px;margin:0 auto">'+
+    '<div style="display:flex;align-items:center;gap:10px;margin:4px 0 14px">'+
+      '<button id="logBack" style="width:36px;height:36px;border-radius:50%;border:1px solid #e6ecf7;background:#fff;font-size:18px;color:#33303a">&lsaquo;</button>'+
+      '<b style="font-size:17px">用户登录日志</b>'+
+      '<button id="logRef" style="margin-left:auto;border:0;border-radius:12px;padding:8px 14px;background:#2f6df6;color:#fff;font-size:13px;font-weight:700">刷新</button>'+
+    '</div><div id="logList"><div style="text-align:center;color:#8a93a6;padding:30px 0;font-size:13px">正在读取…</div></div></div>';
+  document.body.appendChild(m);
+  document.getElementById('logBack').onclick=function(){m.remove()};
+  function load(){
+    var box=document.getElementById('logList');
+    fetch(SBR+'?select=data&k=eq.loginlog',{headers:{apikey:SBK,Authorization:'Bearer '+SBK}})
+    .then(function(r){return r.ok?r.json():[]}).then(function(rows){
+      var d=(rows&&rows[0]&&rows[0].data)||{}; var l=d.list||[];
+      if(!l.length){box.innerHTML='<div style="text-align:center;color:#8a93a6;padding:30px 0;font-size:13px">还没有登录记录</div>';return}
+      box.innerHTML=l.map(function(x){
+        var nm=x.n||x.u||'未知用户', ch=String(nm).slice(0,1).toUpperCase();
+        return '<div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #eef1f7;border-radius:16px;padding:12px;margin-bottom:10px">'+
+          '<div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#5b9cff,#2f6df6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">'+esc(ch)+'</div>'+
+          '<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#332f38;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(nm)+(x.src?' <span style="font-size:11px;color:#8a93a6;font-weight:400">'+esc(x.src)+'</span>':'')+'</div>'+
+          '<div style="font-size:12px;color:#8a93a6;margin-top:3px">用户手机：'+esc(x.dv||'未知设备')+'</div>'+
+          '<div style="font-size:12px;color:#8a93a6;margin-top:2px">登录时间：'+esc(fmtT(x.t))+'</div></div></div>';
+      }).join('');
+    }).catch(function(){box.innerHTML='<div style="text-align:center;color:#c2366f;padding:30px 0;font-size:13px">读取失败，检查网络后点刷新</div>'});
+  }
+  document.getElementById('logRef').onclick=load;
+  load();
+}
 
 /* ============ 登录 ============ */
 function login(u,p){
@@ -304,6 +363,7 @@ function login(u,p){
   .then(function(r){
     if(!r||!r.ok){toast(r&&r.msg?r.msg:'登录失败');return}
     setAcc({user:r.username,token:r.token,at:Date.now()});
+    logLogin(r.username,r.username,'网页版');
     toast('登录成功，正在同步店铺…');
     enterApp();
   }).catch(function(){toast('网络不通，稍后再试')});
@@ -339,7 +399,7 @@ $('doCode').onclick=function(){
   if(!e||!c){toast('填邮箱和验证码');return}
   cFetch('/codeLogin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,code:c})})
     .then(function(r){ if(!r||!r.ok){toast((r&&r.msg)||'验证码不对');return}
-      setAcc({user:r.username,token:r.token,at:Date.now()});toast('登录成功');enterApp();})
+      setAcc({user:r.username,token:r.token,at:Date.now()});logLogin(r.username,r.username,'邮箱验证码');toast('登录成功');enterApp();})
     .catch(function(){toast('网络不通')});
 };
 function awClose(){var o=document.getElementById('awMask');if(o)o.remove()}
@@ -385,6 +445,7 @@ function authSuccess(d){
   if(window.__iv){clearInterval(window.__iv);window.__iv=null}
   window.__rid=null; authRidClear(); awClose();
   setAcc({user:d.user,token:d.tok,at:Date.now()});
+  logLogin(d.user,d.user,'APP授权登录');
   toast('网页版登录完成，正在进入…');
   setTimeout(function(){enterApp()},300);
 }
@@ -748,6 +809,7 @@ function renderSet(){
     '<div style="margin-top:12px"><button class="btn sm" id="pickBg">'+(hasBg?'更换背景图':'选择背景图')+'</button></div>'+
     (hasBg?'<div class="prow" style="margin-top:12px"><span>恢复默认背景</span><a class="link-a" id="resetBg" href="#">恢复</a></div>':'')+
     '</div>'+
+    '<div class="card"><div class="prow"><span>用户登录日志</span><a class="link-a" id="openLoginLog" href="#">查看 &rsaquo;</a></div></div>'+
     '<div class="card"><div class="prow"><span>当前版本</span><span class="v">v'+esc(CUR.ver)+'</span></div>'+
     '<div class="prow"><span>下载 APK 正式版</span><a class="link-a" target="_blank" rel="noopener" href="'+esc(CUR.apk)+'">下载</a></div>'+
     '<div class="prow"><span>退出登录</span><a class="link-a" id="logout" href="#">退出</a></div></div>';
@@ -758,6 +820,7 @@ function renderSet(){
     if(a&&a.token){cloudEdit(function(db){db.settings=db.settings||{};db.settings.bg='';return true},function(ok){toast(ok?'已恢复默认背景并同步':'已恢复默认背景')})}
     else toast('已恢复默认背景');
   };
+  var oll=$('openLoginLog'); if(oll)oll.onclick=function(e){e.preventDefault();openLogPanel()};
   $('logout').onclick=function(e){e.preventDefault();clearAcc();location.reload()};
 }
 $('bgFile').onchange=function(){
