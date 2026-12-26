@@ -453,7 +453,6 @@ function loadAnn(){
     var el=$('homeAnn');if(!el)return;
     if(j&&j.notice){el.innerHTML=esc(j.notice).replace(/\n/g,'<br>');}
     else el.textContent='暂时没有公告，店主在 APP 里发布后会同步到这里。';
-    if(j&&j.ver){CUR.ver=j.ver;if(j.apk)CUR.apk=j.apk;}
   }).catch(function(){
     var el=$('homeAnn');if(el)el.textContent='公告读取失败，稍后下拉刷新。';
   });
