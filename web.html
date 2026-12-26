@@ -61,7 +61,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 .vpill{font-size:11px;font-weight:800;color:#2f6df6;background:rgba(47,109,246,.10);border:1px solid rgba(47,109,246,.18);
  padding:4px 9px;border-radius:999px;white-space:nowrap}
 #app.hasbg .vpill{color:#dbe8ff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28)}
-#pages{position:relative;z-index:2;flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 96px}
+#pages{position:relative;z-index:2;flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 132px}
 
 /* 液态玻璃导航坞 */
 .dock{position:absolute;left:10px;right:10px;bottom:12px;z-index:3;display:flex;gap:4px;padding:7px 6px;
@@ -400,7 +400,7 @@ function go(t){
   var nvs=document.querySelectorAll('.dock .nv');
   for(var i=0;i<nvs.length;i++)nvs[i].classList.toggle('on',nvs[i].getAttribute('data-nav')===t);
   $('player').classList.toggle('on',t==='music');
-  $('pages').style.paddingBottom=(t==='music'?'176px':'112px');
+  $('pages').style.paddingBottom=(t==='music'?'188px':'132px');
   if(t==='home')renderHome();
   else if(t==='shop')renderShop();
   else if(t==='music')renderMusic();
