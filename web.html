@@ -15,8 +15,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 .auth{max-width:420px;margin:0 auto;min-height:100%;padding:48px 22px 40px;display:flex;flex-direction:column;align-items:center;position:relative}
 .auth-glow{position:absolute;width:280px;height:280px;left:50%;top:-90px;transform:translateX(-50%);border-radius:50%;
  background:radial-gradient(circle,rgba(90,155,255,.32),rgba(90,155,255,0) 70%);pointer-events:none}
-.ico-wrap{position:relative;z-index:2}
-.brand-ico{width:76px;height:76px;border-radius:22px;display:block;box-shadow:0 14px 28px rgba(24,42,84,.18)}
+.brand-ico{width:76px;height:76px;border-radius:22px;display:block;box-shadow:0 14px 28px rgba(24,42,84,.18);position:relative;z-index:2}
 .brand-h1{font-size:24px;font-weight:800;margin-top:14px;letter-spacing:.5px;position:relative;z-index:2}
 .brand-sub{font-size:11.5px;color:#8b95a8;letter-spacing:2px;margin-top:6px;position:relative;z-index:2}
 .auth-card{width:100%;margin-top:24px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.92);
@@ -29,6 +28,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 .btn{width:100%;height:50px;border:0;border-radius:16px;font-size:16px;font-weight:800;
  background:linear-gradient(135deg,#2f6df6,#5a9bff);color:#fff;box-shadow:0 10px 24px rgba(47,109,246,.28)}
 .btn.ghost{background:#fff;color:#33405a;border:1px solid #e2e9f5;box-shadow:none;margin-top:10px;font-weight:700}
+.btn.sm{height:44px;font-size:14px;border-radius:13px}
 .auth-badges{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
 .auth-badges span{font-size:11.5px;color:#5f6a80;background:rgba(255,255,255,.75);border:1px solid #e5ecf7;padding:5px 11px;border-radius:999px}
 .note{max-width:340px;text-align:center;font-size:11.5px;color:#95a0b2;line-height:1.8;margin-top:16px;position:relative;z-index:2}
@@ -38,60 +38,129 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 .auth-app .circle img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .auth-app .tx{font-size:12.5px;color:#5a6478;line-height:1.6}
 .auth-app .tx b{display:block;color:#22304a;font-size:13.5px;font-weight:800}
-.mask{position:fixed;inset:0;background:rgba(14,20,32,.55);display:flex;align-items:center;justify-content:center;padding:22px;z-index:60}
-.dlg{width:100%;max-width:340px;background:#fff;border-radius:22px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.dlg .ic{width:56px;height:56px;border-radius:16px;display:block;margin:0 auto 10px}
-.dlg h3{margin:0;font-size:19px;font-weight:800}
-.dlg .tx{margin-top:10px;font-size:13.5px;line-height:1.9;color:#4c5668;text-align:left}
-.dlg .tx b{color:#2f6df6}
-.dlg .btns{display:flex;gap:10px;margin-top:16px}
-.dlg .btns button{flex:1;height:46px;border-radius:13px;border:0;font-size:15px;font-weight:800}
-.b-no{background:#eff2f7;color:#4a5468}
-.b-yes{background:#2f6df6;color:#fff}
-.b-open{background:#ff7a1a;color:#fff;flex:2}
-.spin{width:42px;height:42px;border-radius:50%;border:3px solid #e6edfb;border-top-color:#2f6df6;margin:4px auto 14px;animation:sp .9s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.okic{width:46px;height:46px;border-radius:50%;background:#e8f8ee;color:#22b455;font-size:24px;font-weight:800;
- display:flex;align-items:center;justify-content:center;margin:2px auto 12px}
-#app{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:760px;display:none;flex-direction:column;
- background:#f4f6fb;box-shadow:0 0 40px rgba(24,42,84,.06)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,18px);background:rgba(28,36,52,.92);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 应用外壳 ===== */
+#app{position:fixed;inset:0;margin:0 auto;max-width:760px;display:none;flex-direction:column;
+ background:#f4f6fb;box-shadow:0 0 40px rgba(24,42,84,.06);overflow:hidden}
 #app.on{display:flex}
-.pg-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#fff;border-bottom:1px solid #eef1f7}
-.pg-top .tt{font-size:16px;font-weight:800}
-.pg-top .rt{font-size:12px;color:#2f6df6;font-weight:700;background:#eaf1ff;padding:5px 11px;border-radius:999px}
-#pages{flex:1 1 auto;overflow-y:auto;padding:14px 14px 18px}
-.nav{flex:0 0 auto;display:flex;background:#fff;border-top:1px solid #eef1f7;padding:6px 4px 8px}
-.nav .nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:#8a93a6;padding:4px 0;border:0;background:none}
-.nav .nv.on{color:#2f6df6;font-weight:800}
-.nav .nv svg{width:21px;height:21px;display:block}
-.card{background:#fff;border:1px solid #e9eefa;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 6px 16px rgba(24,42,84,.05)}
+#app.hasbg{background:#0f1421}
+#bgLayer{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;display:none}
+#app.hasbg #bgLayer{display:block}
+#app.hasbg #bgLayer::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,30,.34),rgba(10,16,30,.72))}
+.topbar{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px 10px;
+ background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(226,233,245,.9)}
+#app.hasbg .topbar{background:rgba(16,22,36,.42);border-bottom:1px solid rgba(255,255,255,.16)}
+.topbar .lg-ico{width:32px;height:32px;border-radius:10px;object-fit:cover;flex:0 0 32px;box-shadow:0 4px 10px rgba(24,42,84,.14)}
+.topbar .tt{flex:1;min-width:0}
+.topbar .n1{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .n2{font-size:11px;color:#8b95a8;margin-top:1px}
+#app.hasbg .topbar .n1{color:#fff}
+#app.hasbg .topbar .n2{color:rgba(255,255,255,.72)}
+.vpill{font-size:11px;font-weight:800;color:#2f6df6;background:rgba(47,109,246,.10);border:1px solid rgba(47,109,246,.18);
+ padding:4px 9px;border-radius:999px;white-space:nowrap}
+#app.hasbg .vpill{color:#dbe8ff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28)}
+#pages{position:relative;z-index:2;flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 96px}
+
+/* 液态玻璃导航坞 */
+.dock{position:absolute;left:10px;right:10px;bottom:12px;z-index:3;display:flex;gap:4px;padding:7px 6px;
+ border-radius:24px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.6);
+ border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(18,32,64,.16),inset 0 1px 0 rgba(255,255,255,.85)}
+#app.hasbg .dock{background:rgba(22,30,48,.52);border-color:rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.18)}
+.dock .nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;
+ color:#7f889b;padding:5px 0 4px;border:0;background:none;border-radius:18px;transition:.18s;cursor:pointer}
+.dock .nv svg{width:20px;height:20px;display:block}
+.dock .nv.on{color:#2f6df6;background:rgba(47,109,246,.12)}
+#app.hasbg .dock .nv{color:rgba(255,255,255,.72)}
+#app.hasbg .dock .nv.on{color:#fff;background:rgba(255,255,255,.18)}
+
+/* ===== 通用卡片 ===== */
+.card{background:rgba(255,255,255,.94);border:1px solid #e9eefa;border-radius:18px;padding:14px 15px;margin-bottom:12px;
+ box-shadow:0 8px 20px rgba(24,42,84,.05)}
+#app.hasbg .card{background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
 .card-h{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;color:#5f6a80;margin-bottom:10px}
-.shop-row{display:flex;align-items:center;gap:12px}
-.shop-ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#2f6df6,#7fb2ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.card-h .h2{font-size:11.5px;font-weight:700;color:#9aa3b2}
+.empty{text-align:center;color:#a2aab9;font-size:13px;padding:22px 0;line-height:1.8}
+.prow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f2f5fa;font-size:14px}
+.prow:last-child{border-bottom:0}
+.prow .v{color:#8a93a6;font-size:12.5px}
+.link-a{color:#2f6df6;font-weight:800;text-decoration:none;font-size:13px}
+.tx-block{font-size:13px;line-height:1.8;color:#4b5466;white-space:pre-wrap;word-break:break-word}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.tag.gold{color:#8a5b00;background:#fff3d1;border:1px solid #ffe0a3}
+.tag.green{color:#0e6b3a;background:#e6f8ee;border:1px solid #bfe9d2}
+
+/* 店铺头部 */
+.shop-hero{display:flex;align-items:center;gap:12px}
+.shop-av{width:54px;height:54px;border-radius:16px;flex:0 0 54px;object-fit:cover;background:linear-gradient(135deg,#2f6df6,#7fb2ff);color:#fff;
+ display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
 .shop-m{flex:1;min-width:0}
-.shop-nm{font-size:16px;font-weight:800}
-.shop-sl{font-size:12px;color:#8a93a6;margin-top:4px}
-.stat3{display:flex;margin-top:14px;border-top:1px solid #f1f4fa;padding-top:12px}
+.shop-nm{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shop-sl{font-size:12px;color:#8a93a6;margin-top:3px}
+.stat3{display:flex;margin-top:12px;border-top:1px solid #f1f4fa;padding-top:11px}
 .stat3 div{flex:1;text-align:center}
 .stat3 b{display:block;font-size:17px;font-weight:800}
 .stat3 span{font-size:11.5px;color:#8a93a6}
-.prow{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f2f5fa;font-size:14px}
-.prow:last-child{border-bottom:0}
-.prow .v{color:#8a93a6;font-size:12.5px}
-.link-a{color:#2f6df6;font-weight:700;text-decoration:none;font-size:13px}
-.msg-item{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed #eef2f9}
-.msg-item:last-child{border-bottom:0}
-.msg-av{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:linear-gradient(135deg,#2f6df6,#7fb2ff);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.msg-c{flex:1;min-width:0}
-.msg-h{display:flex;justify-content:space-between;font-size:12px;color:#98a1b2}
-.msg-h b{color:#33405a;font-size:12.5px}
-.msg-t{font-size:13.5px;line-height:1.7;margin-top:3px;white-space:pre-wrap;word-break:break-word}
-.reply{display:flex;gap:8px;margin-top:12px}
-.reply input{flex:1;height:42px;border:1px solid #e2e9f6;border-radius:11px;padding:0 12px;font-size:13.5px;outline:none;font-family:inherit}
-.reply button{width:76px;height:42px;border:0;border-radius:11px;background:#2f6df6;color:#fff;font-size:13.5px;font-weight:800}
-.empty{text-align:center;color:#a2aab9;font-size:13px;padding:26px 0}
-.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,18px);background:rgba(28,36,52,.92);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 分类 chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #e3eaf7;background:#fff;color:#4b5466;font-size:13px;font-weight:700;
+ padding:8px 14px;border-radius:14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.chip img{width:18px;height:18px;border-radius:5px;object-fit:cover}
+.chip.on{background:rgba(47,109,246,.10);border-color:rgba(47,109,246,.35);color:#2f6df6}
+
+/* 商品 */
+.prod{display:flex;align-items:flex-end;gap:10px;padding:12px 0;border-bottom:1px dashed #eef2f9}
+.prod:last-child{border-bottom:0}
+.prod-l{flex:1;min-width:0}
+.prod-nm{font-size:14.5px;font-weight:800;line-height:1.5}
+.prod-meta{font-size:11.5px;color:#98a1b2;margin-top:4px}
+.prod-price{font-size:18px;font-weight:900;color:#e2483d;margin-top:6px}
+.prod-price i{font-size:12px;font-style:normal;font-weight:800;margin-right:1px}
+.prod-price s{font-size:11.5px;font-weight:700;margin-left:8px;color:#e9a26a;text-decoration:none}
+.prod-buy{flex:0 0 auto;height:38px;padding:0 15px;border:0;border-radius:12px;background:linear-gradient(135deg,#2f6df6,#5a9bff);
+ color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 8px 18px rgba(47,109,246,.24);cursor:pointer}
+
+/* 音乐 */
+.msearch{display:flex;gap:8px;margin-bottom:12px}
+.msearch input{flex:1;height:46px;border:1px solid #e2e9f5;border-radius:15px;background:#fff;padding:0 14px;font-size:14px;outline:none;font-family:inherit}
+.msearch input:focus{border-color:#9dc0ff;box-shadow:0 0 0 3px rgba(47,109,246,.10)}
+.msearch button{flex:0 0 auto;height:46px;padding:0 18px;border:0;border-radius:15px;background:linear-gradient(135deg,#2f6df6,#5a9bff);color:#fff;font-size:14px;font-weight:800;box-shadow:0 8px 18px rgba(47,109,246,.24)}
+.song{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #f3f6fb;cursor:pointer}
+.song:last-child{border-bottom:0}
+.song .cv{width:46px;height:46px;flex:0 0 46px;border-radius:11px;object-fit:cover;background:linear-gradient(135deg,#dbe6fb,#eef4ff);display:flex;align-items:center;justify-content:center;font-size:18px;color:#8fa6cc}
+.song .sn{flex:1;min-width:0}
+.song .t1{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song .t2{font-size:11.5px;color:#98a1b2;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song.on .t1{color:#2f6df6}
+.song .pl{flex:0 0 auto;font-size:18px;color:#b8c2d4}
+.song.on .pl{color:#2f6df6}
+
+/* 播放器（与 APP 同布局） */
+.player{position:fixed;left:10px;right:10px;bottom:82px;max-width:740px;margin:0 auto;z-index:4;
+ display:none;align-items:center;gap:11px;padding:10px 12px;border-radius:22px;
+ background:rgba(255,255,255,.86);backdrop-filter:blur(22px) saturate(1.6);
+ border:1px solid rgba(255,255,255,.92);box-shadow:0 16px 36px rgba(18,32,64,.18)}
+.player.on{display:flex}
+#app.hasbg .player{background:rgba(22,30,48,.62);border-color:rgba(255,255,255,.22)}
+.player .pcv{width:44px;height:44px;flex:0 0 44px;border-radius:12px;object-fit:cover;background:linear-gradient(135deg,#2f6df6,#7fb2ff);
+ display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px}
+.player .pm{flex:1;min-width:0}
+.player .p1{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .p2{font-size:11px;color:#98a1b2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.hasbg .player .p1{color:#fff}
+#app.hasbg .player .p2{color:rgba(255,255,255,.7)}
+.bar{height:4px;border-radius:99px;background:#e8eef9;margin-top:7px;overflow:hidden}
+#app.hasbg .bar{background:rgba(255,255,255,.24)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2f6df6,#5a9bff);transition:width .2s linear}
+.player .pbtn{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:linear-gradient(135deg,#2f6df6,#5a9bff);
+ color:#fff;font-size:16px;font-weight:800;box-shadow:0 8px 18px rgba(47,109,246,.3);display:flex;align-items:center;justify-content:center}
+.player .pcl{width:30px;height:30px;flex:0 0 30px;border:0;background:none;color:#98a1b2;font-size:18px;font-weight:800}
+#app.hasbg .player .pcl{color:rgba(255,255,255,.8)}
+
+/* 更新弹窗 */
 .upd{position:fixed;inset:0;background:rgba(14,20,32,.55);display:none;align-items:center;justify-content:center;padding:22px;z-index:70}
 .upd.on{display:flex}
 .upd-card{width:100%;max-width:330px;background:#fff;border-radius:20px;padding:20px 18px 16px;text-align:center}
@@ -102,14 +171,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 .upd-card .ub a,.upd-card .ub button{height:46px;border-radius:12px;border:0;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .ub-dl{background:linear-gradient(135deg,#2f6df6,#5a9bff);color:#fff}
 .ub-go{background:#eff2f7;color:#434e64}
+#pubAnn{display:none;margin:0 0 12px;padding:11px 13px;border-radius:13px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(40,70,140,.10);font-size:12.5px;line-height:1.6;color:#3a4152;text-align:left}
 </style>
 </head>
 <body>
 
+<audio id="au" preload="none"></audio>
+
 <div id="login">
   <div class="auth">
     <div class="auth-glow"></div>
-    <div class="ico-wrap"><img class="brand-ico" src="appicon.png" alt="漫花鹿 Pro"></div>
+    <img class="brand-ico" src="appicon.png" alt="漫花鹿 Pro">
     <div class="brand-h1">漫花鹿 Pro</div>
     <div class="brand-sub">MANHUALA PRO · 网页版</div>
     <div class="auth-card">
@@ -119,31 +191,46 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
         <input class="input" id="ap" type="password" placeholder="请输入密码" autocomplete="current-password"></div>
       <button class="btn" id="doLogin">登 录</button>
       <button class="btn ghost" id="toReg">没有账号？注册新账号</button>
-      <div class="field"><label class="label">邮箱验证码登录</label>
+      <div class="field" style="margin-top:14px"><label class="label">邮箱验证码登录</label>
         <input class="input" id="ce" placeholder="邮箱地址" inputmode="email"></div>
       <div class="field" style="display:flex;gap:8px">
         <input class="input" id="cc" placeholder="6 位验证码" style="flex:1 1 auto" inputmode="numeric">
         <button class="btn" id="sendCode" style="width:auto;padding:0 14px">获取</button></div>
       <button class="btn ghost" id="doCode">验证码登录</button>
     </div>
-    <div id="pubAnn" style="display:none;margin:0 0 12px;padding:11px 13px;border-radius:13px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(40,70,140,.10);font-size:12.5px;line-height:1.6;color:#3a4152;text-align:left"></div>
+    <div id="pubAnn"></div>
     <div class="auth-badges"><span>液态玻璃</span><span>自助开店</span><span>卡密发货</span></div>
-    <div class="note">网页版与 APP 用同一个云端账号，登录后店铺、商品、成交、保证金完全一致</div>
+    <div class="note">网页版与 APP 同一个云端账号，登录后店铺、商品、公告完全一致</div>
     <div class="auth-app" id="authRow">
-      <button class="circle" id="authBtn"><img src="appicon.png" alt=""></button>
+      <div class="circle" id="authBtn"><img src="appicon.png" alt=""></div>
       <div class="tx"><b>使用漫花鹿Pro 授权登录</b>点这里跳到漫花鹿Pro，在 APP 里点授权登录就完成</div>
     </div>
-
   </div>
 </div>
 
 <div id="app">
-  <div class="pg-top"><div class="tt" id="pgTitle">主页</div><div class="rt" id="pgVer">v1.8.02</div></div>
+  <div id="bgLayer"></div>
+  <div class="topbar">
+    <img class="lg-ico" id="barIcon" src="appicon.png" alt="">
+    <div class="tt"><div class="n1" id="barName">漫花鹿 Pro</div><div class="n2" id="barSub">网页版 · 与 APP 同步</div></div>
+    <div class="vpill" id="pgVer">v1.8.98</div>
+  </div>
   <div id="pages"></div>
-  <div class="nav">
+  <div class="player" id="player">
+    <div class="pcv" id="pCv">♪</div>
+    <div class="pm">
+      <div class="p1" id="pName">未播放</div>
+      <div class="p2" id="pArtist">点歌曲开始播放</div>
+      <div class="bar"><i id="pBar"></i></div>
+    </div>
+    <button class="pcl" id="pPrev">⏮</button>
+    <button class="pbtn" id="pPlay">▶</button>
+    <button class="pcl" id="pNext">⏭</button>
+  </div>
+  <div class="dock">
     <button class="nv on" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/></svg>主页</button>
-    <button class="nv" data-nav="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8 21l4-3"/></svg>消息</button>
-    <button class="nv" data-nav="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>听歌</button>
+    <button class="nv" data-nav="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 9h16l-1.4 10.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 9z"/><path d="M8.6 9a3.4 3.4 0 0 1 6.8 0"/></svg>店铺</button>
+    <button class="nv" data-nav="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>音乐</button>
     <button class="nv" data-nav="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>设置</button>
   </div>
 </div>
@@ -152,47 +239,42 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 <div class="upd" id="upd">
   <div class="upd-card">
     <h3>发现新版本</h3>
-    <div class="uv" id="updV">最新版本 1.8.02</div>
+    <div class="uv" id="updV">最新版本 1.8.98</div>
     <div class="ut" id="updT"></div>
     <div class="ub">
-      <a class="ub-dl" id="updDl" href="#" target="_blank" rel="noopener">下载 APK 软件版</a>
+      <a class="ub-dl" id="updDl" href="#" target="_blank" rel="noopener">下载 APK 正式版</a>
       <button class="ub-go" id="updGo">继续使用网页最新版本</button>
     </div>
   </div>
 </div>
+<input type="file" id="bgFile" accept="image/*" style="display:none">
 
 <script>
 var CLOUD='https://manhualu-cloud.netlify.app';
-var SB='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1';
-var KEY='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
-var CUR={ver:'1.8.02',apk:'https://aka.doubaocdn.com/s/IUQTjW0XAo',note:''};
-var DB=null,CURSHOP=null;
+var SBR='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1/shop';
+var SBK='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
+var PUB='https://manhualupro.github.io/shop/';
+var CUR={ver:'1.8.98',apk:'https://aka.doubaocdn.com/s/gkDQ44nVAd',note:''};
+var DB=null,S=null,SHOPID='',TAB='home',CAT='all',LOADED=false;
+var MSG=[];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function uid(){return Math.random().toString(36).slice(2,9)}
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){e.classList.remove('on')},1900)}
 function cFetch(path,opt){return fetch(CLOUD+path,opt||{}).then(function(r){return r.json()})}
-function sb(path,opt){
-  opt=opt||{};
-  opt.headers=Object.assign({'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},opt.headers||{});
-  return fetch(SB+path,opt).then(function(r){return r.json()});
+function sbGet(k){
+  return fetch(SBR+'?select=data&k=eq.'+encodeURIComponent(k),{headers:{apikey:SBK,Authorization:'Bearer '+SBK}})
+    .then(function(r){return r.ok?r.json():[]}).then(function(rows){return (rows&&rows[0]&&rows[0].data)||null});
 }
-
-/* 公告：与 APP / 下载站同一份，改完这里自动同步 */
-(function(){
-  function pull(){
-    fetch(CLOUD+'/pub',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      var el=document.getElementById('pubAnn');
-      if(!el||!j||!j.notice)return;
-      el.innerHTML='<b style="color:#2f6df6">进服公告</b><br>'+esc(j.notice).replace(/\n/g,'<br>');
-      el.style.display='block';
-    }).catch(function(){});
-  }
-  pull(); setInterval(pull,20000);
-})();
+function sbRows(ks){
+  return fetch(SBR+'?select=k,data&k=in.('+ks.join(',')+')',{headers:{apikey:SBK,Authorization:'Bearer '+SBK}})
+    .then(function(r){return r.ok?r.json():[]});
+}
 function acc(){try{return JSON.parse(localStorage.getItem('mhl_web_acc')||'null')}catch(e){return null}}
 function setAcc(a){localStorage.setItem('mhl_web_acc',JSON.stringify(a))}
 function clearAcc(){localStorage.removeItem('mhl_web_acc')}
 
+/* ============ 登录 ============ */
 function login(u,p){
   u=(u||'').trim();
   if(!u||!p){toast('请填写用户名和密码');return}
@@ -204,8 +286,18 @@ function login(u,p){
     enterApp();
   }).catch(function(){toast('网络不通，稍后再试')});
 }
-
-/* 邮箱验证码登录 */
+$('doLogin').onclick=function(){login($('au').value,$('ap').value)};
+$('ap').addEventListener('keydown',function(e){if(e.key==='Enter')login($('au').value,$('ap').value)});
+$('toReg').onclick=function(){
+  var u=$('au').value.trim(),p=$('ap').value;
+  if(!u||!p){toast('填好用户名和密码再注册');return}
+  var em=u.toLowerCase().replace(/[^a-z0-9]/g,'')+'@manhualu.local';
+  cFetch('/reg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,email:em,password:p})})
+  .then(function(r){
+    if(!r||!r.ok){toast(r&&r.msg?('注册失败：'+r.msg):'注册失败');return}
+    toast('注册成功，正在登录…');login(u,p);
+  }).catch(function(){toast('网络不通，稍后再试')});
+};
 $('sendCode').onclick=function(){
   var e=($('ce').value||'').trim();
   if(!e||e.indexOf('@')<0){toast('先填邮箱');return}
@@ -220,36 +312,14 @@ $('doCode').onclick=function(){
       setAcc({user:r.username,token:r.token,at:Date.now()});toast('登录成功');enterApp();})
     .catch(function(){toast('网络不通')});
 };
-$('doLogin').onclick=function(){login($('au').value,$('ap').value)};
-$('ap').addEventListener('keydown',function(e){if(e.key==='Enter')login($('au').value,$('ap').value)});
-$('toReg').onclick=function(){
-  var u=$('au').value.trim(),p=$('ap').value;
-  if(!u||!p){toast('填好用户名和密码再注册');return}
-  var em=u.toLowerCase().replace(/[^a-z0-9]/g,'')+'@manhualu.local';
-  cFetch('/reg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,email:em,password:p})})
-  .then(function(r){
-    if(!r||!r.ok){toast(r&&r.msg?('注册失败：'+r.msg):'注册失败');return}
-    toast('注册成功，正在登录…');login(u,p);
-  }).catch(function(){toast('网络不通，稍后再试')});
-};
-
-function showDlg(html){var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="dlg">'+html+'</div>';document.body.appendChild(m);return m}
 function startAuth(){
   var rid='r'+Date.now()+Math.floor(Math.random()*900);
   clearAcc();
-  /* 只写自己这一个编号的行，不碰公共行，别人收不到 */
-  sb('/shop',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
-    body:JSON.stringify([{k:'webauth_'+rid,data:{st:'wait',rid:rid,at:Date.now()}}])});
-  /* 同一次点击里拉起 APP */
-  try{
-    var a=document.createElement('a');
-    a.href='manhualupro://auth?rid='+rid;
-    a.style.display='none';document.body.appendChild(a);a.click();
-    setTimeout(function(){try{a.remove()}catch(e){}},1200);
-  }catch(e){}
+  fetch(SBR,{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},
+    body:JSON.stringify([{k:'webauth_'+rid,data:{st:'wait',rid:rid,at:Date.now()}}])}).catch(function(){});
+  try{var a=document.createElement('a');a.href='manhualupro://auth?rid='+rid;a.style.display='none';document.body.appendChild(a);a.click();
+    setTimeout(function(){try{a.remove()}catch(e){}},1200);}catch(e){}
   try{location.href='intent://auth?rid='+rid+'#Intent;package=com.manhualu.pro;scheme=manhualupro;end'}catch(e){}
-  var sub=document.querySelector('.auth-app .tx');
-  if(sub)sub.innerHTML='<b>正在打开漫花鹿Pro…</b>在 App 里点「授权登录」就完成';
   setTimeout(function(){
     if(document.hidden)return;
     var row=document.getElementById('authRow');if(!row)return;
@@ -261,126 +331,328 @@ function startAuth(){
     row.parentNode.appendChild(b);
   },1500);
   var iv=setInterval(function(){
-    sb('/shop?select=data&k=eq.'+encodeURIComponent('webauth_'+rid)).then(function(rows){
-      var d=(rows&&rows[0]&&rows[0].data)||{};
-      if(d.st!=='ok'||d.rid!==rid)return;
+    sbGet('webauth_'+rid).then(function(d){
+      if(!d||d.st!=='ok'||d.rid!==rid)return;
       clearInterval(iv);
       setAcc({user:d.user,token:d.tok,at:Date.now()});
       toast('授权登录完成，正在返回网站…');
-      setTimeout(function(){ enterApp(); toast('登录成功'); },400);
+      setTimeout(function(){ enterApp(); },400);
     }).catch(function(){});
   },1500);
   setTimeout(function(){clearInterval(iv)},120000);
 }
-var ar=$('authRow');
-if(ar){ar.onclick=function(e){e.preventDefault();startAuth()}}
-var ab=$('authBtn');
-if(ab){ab.onclick=function(e){e.preventDefault();e.stopPropagation();startAuth()}}
+$('authRow').onclick=function(e){e.preventDefault();startAuth()};
+$('authBtn').onclick=function(e){e.preventDefault();e.stopPropagation();startAuth()};
 
-var TAB='home';
+/* ============ 进入应用 ============ */
 function enterApp(){
   $('login').style.display='none';
   $('app').classList.add('on');
-  loadData();checkUpdate();
+  applyBg();
+  go(TAB);
+  loadData();
+  checkUpdate();
 }
 function loadData(){
-  var a=acc();if(!a||!a.token){go(TAB);return}
-  cFetch('/data',{headers:{'X-Token':a.token}}).then(function(d){
-    var db=null;try{db=JSON.parse((d&&d.data)||'')}catch(e){}
-    if(db&&db.shops)DB=db;
-    var u=(DB&&DB.users&&DB.users[String(a.user||'').toLowerCase()])||null;
-    var sid=u&&u.shopId;
-    CURSHOP=(sid&&DB&&DB.shops&&DB.shops[sid])||null;
-    if(!CURSHOP&&DB&&DB.shops){var ks=Object.keys(DB.shops);if(ks.length)CURSHOP=DB.shops[ks[0]];}
-    go(TAB);
-  }).catch(function(){go(TAB)});
+  var a=acc();
+  var pre=null;
+  try{var m=location.search.match(/[?&]s=([^&]+)/);if(m)pre=decodeURIComponent(m[1])}catch(e){}
+  if(pre&&!SHOPID)SHOPID=pre;
+  var p1=Promise.resolve(null);
+  if(a&&a.token){
+    p1=cFetch('/data',{headers:{'X-Token':a.token}}).then(function(d){
+      var db=null;try{db=JSON.parse((d&&d.data)||'')}catch(e){}
+      if(db&&db.shops)DB=db;
+      var u=(DB&&DB.users&&DB.users[String(a.user||'').toLowerCase()])||null;
+      var sid=(u&&u.shopId)||'';
+      if(!sid&&DB&&DB.shops){var ks=Object.keys(DB.shops);if(ks.length)sid=ks[0];}
+      if(sid&&!SHOPID)SHOPID=sid;
+      return sid;
+    }).catch(function(){return ''});
+  }
+  p1.then(function(){
+    if(!SHOPID){LOADED=true;renderAll();return}
+    pullShop(1);
+  });
 }
+function pullShop(tries){
+  sbGet(SHOPID).then(function(d){
+    if(d){S=d;LOADED=true;renderAll();return}
+    if(tries>1)pullShop(tries-1);else{LOADED=true;renderAll()}
+  }).catch(function(){
+    if(tries>1)setTimeout(function(){pullShop(tries-1)},1200);
+    else{LOADED=true;renderAll()}
+  });
+}
+function renderAll(){
+  var name=(S&&S.name)||'漫花鹿 Pro';
+  $('barName').textContent=name;
+  $('barSub').textContent=(S&&S.slug?('店铺 '+S.slug):'网页版 · 与 APP 同步');
+  if(S&&S.avatar)$('barIcon').src=S.avatar;
+  $('pgVer').textContent='v'+CUR.ver;
+  go(TAB);
+}
+
+/* ============ 导航 ============ */
+var TITLE={home:'主页',shop:'店铺',music:'音乐',set:'设置'};
 function go(t){
   TAB=t;
-  var nvs=document.querySelectorAll('.nav .nv');
+  var nvs=document.querySelectorAll('.dock .nv');
   for(var i=0;i<nvs.length;i++)nvs[i].classList.toggle('on',nvs[i].getAttribute('data-nav')===t);
-  $('pgTitle').textContent=({home:'主页',msg:'消息',music:'听歌',set:'设置'})[t]||'主页';
+  $('player').classList.toggle('on',t==='music');
+  $('pages').style.paddingBottom=(t==='music'?'176px':'112px');
   if(t==='home')renderHome();
-  if(t==='msg')renderMsg();
-  if(t==='music')renderMusic();
-  if(t==='set')renderSet();
+  else if(t==='shop')renderShop();
+  else if(t==='music')renderMusic();
+  else renderSet();
+  $('pages').scrollTop=0;
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('[data-nav]'):null;
   if(b)go(b.getAttribute('data-nav'));
 });
+
+/* ============ 主页 ============ */
+function verBlock(){
+  return '<div class="prow"><span>当前版本</span><span class="v">v'+esc(CUR.ver)+'</span></div>'+
+    '<div class="prow"><span>下载 APK 正式版</span><a class="link-a" href="'+esc(CUR.apk)+'" target="_blank" rel="noopener">下载</a></div>';
+}
 function renderHome(){
-  var s=CURSHOP;
-  if(!s){$('pages').innerHTML='<div class="card"><div class="empty">还没有店铺，去漫花鹿Pro APP 里创建</div></div>';return}
-  var prods=(s.prods||[]).length;
-  var pub='https://manhualupro.github.io/shop/'+(s.slug||s.id||'');
-  $('pages').innerHTML='<div class="card"><div class="card-h">我的店铺</div>'+
-    '<div class="shop-row"><div class="shop-ic">'+esc(String(s.name||'漫').slice(0,1))+'</div>'+
-    '<div class="shop-m"><div class="shop-nm">'+esc(s.name||'未命名店铺')+'</div>'+
-    '<div class="shop-sl">/shop/'+esc(s.slug||'')+'</div></div></div>'+
-    '<div class="stat3"><div><b>'+prods+'</b><span>商品</span></div>'+
-    '<div><b>'+(s.sales||0)+'</b><span>成交</span></div>'+
-    '<div><b>'+(Math.round(Number(s.bond||0)*10)/10)+'</b><span>保证金(元)</span></div></div></div>'+
-    '<div class="card"><div class="card-h">快捷入口</div>'+
-    '<div class="prow"><span>店铺公网地址</span><a class="link-a" href="'+pub+'" target="_blank" rel="noopener">打开</a></div>'+
-    '<div class="prow"><span>下载最新 APK</span><a class="link-a" href="'+CUR.apk+'" target="_blank" rel="noopener">下载</a></div></div>';
+  var s=S;
+  var prods=((s&&s.prods)||[]).length;
+  var sales=((s&&s.sales)||0);
+  var bond=Math.round(Number((s&&s.bond)||0)*10)/10;
+  var left=((s&&s.prods)||[]).reduce(function(a,p){return a+((p.keys||[]).length)},0);
+  var html='';
+  if(!s){
+    html+='<div class="card"><div class="card-h">我的店铺</div>'+
+      '<div class="empty">'+(LOADED?'还没有读取到店铺<br>确认账号已绑定店铺，或用 ?s=店铺后缀 打开':'正在同步店铺…')+'</div></div>';
+  }else{
+    html+='<div class="card"><div class="card-h">我的店铺 <span class="h2">'+(s.slug?'/shop/'+esc(s.slug):'未绑定')+'</span></div>'+
+      '<div class="shop-hero"><div class="shop-av">'+(s.avatar?'<img src="'+esc(s.avatar)+'" style="width:100%;height:100%;border-radius:16px;object-fit:cover">':esc(String(s.name||'漫').slice(0,1)))+'</div>'+
+      '<div class="shop-m"><div class="shop-nm">'+esc(s.name||'未命名店铺')+
+        (s.certGold?' <span class="tag gold">官方认证</span>':(s.cert?' <span class="tag green">已认证</span>':''))+'</div>'+
+      '<div class="shop-sl">商品 '+prods+' · 剩余卡密 '+left+' 张</div></div></div>'+
+      '<div class="stat3"><div><b>'+prods+'</b><span>商品</span></div><div><b>'+sales+'</b><span>成交</span></div><div><b>'+bond+'</b><span>保证金(元)</span></div></div></div>';
+  }
+
+  html+='<div class="card"><div class="card-h">进服公告 <span class="h2">与 APP 同步</span></div><div class="tx-block" id="homeAnn">加载中…</div></div>';
+  html+='<div class="card"><div class="card-h">更新公告 <span class="h2">v'+esc(CUR.ver)+'</span></div>'+
+    '<div class="tx-block">'+esc(CUR.note||'网页版已同步到最新版本，店铺、公告、音乐布局与 APP 一致。')+'</div>'+
+    '<div style="margin-top:12px"><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(CUR.apk)+'" target="_blank" rel="noopener">下载 APK 正式版 v'+esc(CUR.ver)+'</a></div></div>';
+  html+='<div class="card"><div class="card-h">快捷入口</div>'+
+    '<div class="prow"><span>公网店铺页</span><a class="link-a" target="_blank" rel="noopener" href="'+esc(pubUrl())+'">打开</a></div>'+
+    '<div class="prow"><span>订单查询</span><a class="link-a" target="_blank" rel="noopener" href="'+PUB+'order.html?shop='+encodeURIComponent(SHOPID)+'">查询</a></div>'+
+    verBlock()+'</div>';
+  $('pages').innerHTML=html;
+  loadAnn();
 }
-function renderMsg(){
-  $('pages').innerHTML='<div class="card"><div class="card-h">访客与买家留言</div><div id="msgBox"><div class="empty">加载中…</div></div>'+
-    '<div class="reply"><input id="rpTx" placeholder="回复最新一条留言…"><button id="rpBtn">回复</button></div></div>';
-  loadMsg();
+function pubUrl(){return PUB+encodeURIComponent((S&&S.slug)||SHOPID||'')+(SHOPID?('?s='+encodeURIComponent(SHOPID)):'')}
+function loadAnn(){
+  fetch(CLOUD+'/pub',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var el=$('homeAnn');if(!el)return;
+    if(j&&j.notice){el.innerHTML=esc(j.notice).replace(/\n/g,'<br>');}
+    else el.textContent='暂时没有公告，店主在 APP 里发布后会同步到这里。';
+    if(j&&j.ver){CUR.ver=j.ver;if(j.apk)CUR.apk=j.apk;}
+  }).catch(function(){
+    var el=$('homeAnn');if(el)el.textContent='公告读取失败，稍后下拉刷新。';
+  });
 }
-function loadMsg(){
-  sb('/shop?select=data&k=eq.msg').then(function(rows){
-    var list=((rows&&rows[0]&&rows[0].data)||{}).list||[];
-    window.__msgs=list;
-    if(!list.length){$('msgBox').innerHTML='<div class="empty">还没有留言</div>';return}
-    $('msgBox').innerHTML=list.slice(0,20).map(function(m){
-      var re=m.reply?('<div style="margin-top:8px;background:#eef5ff;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#2f6df6;line-height:1.7">回复：'+esc(m.reply)+'</div>'):'';
-      return '<div class="msg-item"><div class="msg-av">'+esc(String(m.name||'漫').slice(0,1))+'</div>'+
-        '<div class="msg-c"><div class="msg-h"><b>'+esc(m.name||'匿名')+'</b><span>'+esc(m.at||'')+'</span></div>'+
-        '<div class="msg-t">'+esc(m.txt)+'</div>'+re+'</div></div>';
-    }).join('');
-  }).catch(function(){$('msgBox').innerHTML='<div class="empty">读取失败</div>'});
+
+/* ============ 店铺 ============ */
+function renderShop(){
+  var s=S;
+  if(!s){
+    $('pages').innerHTML='<div class="card"><div class="empty">'+(LOADED?'还没有读取到店铺<br>请确认账号已绑定店铺，或用 ?s=店铺后缀 打开':'正在同步店铺…')+'</div></div>';
+    return;
+  }
+  var cats=(s.cats||[]);
+  var prods=(s.prods||[]);
+  var html='';
+  html+='<div class="card"><div class="shop-hero"><div class="shop-av">'+(s.avatar?'<img src="'+esc(s.avatar)+'" style="width:100%;height:100%;border-radius:16px;object-fit:cover">':esc(String(s.name||'漫').slice(0,1)))+'</div>'+
+    '<div class="shop-m"><div class="shop-nm">'+esc(s.name||'未命名店铺')+
+    (s.certGold?' <span class="tag gold">官方认证</span>':(s.cert?' <span class="tag green">已认证</span>':''))+'</div>'+
+    '<div class="shop-sl">/shop/'+esc(s.slug||SHOPID||'')+'</div></div></div>'+
+    '<div class="stat3"><div><b>'+prods.length+'</b><span>商品</span></div><div><b>'+(s.sales||0)+'</b><span>成交</span></div><div><b>'+(Math.round(Number(s.bond||0)*10)/10)+'</b><span>保证金(元)</span></div></div></div>';
+  if(s.notice){
+    html+='<div class="card"><div class="card-h">店铺公告</div><div class="tx-block">'+esc(s.notice)+'</div></div>';
+  }
+  html+='<div class="card"><div class="card-h">选择商品 <span class="h2">'+prods.length+' 件</span></div>';
+  if(cats.length){
+    html+='<div class="chips">'+
+      '<div class="chip'+(CAT==='all'?' on':'')+'" data-cat="all">全部</div>'+
+      cats.map(function(c){
+        return '<div class="chip'+(CAT===c.id?' on':'')+'" data-cat="'+esc(c.id)+'">'+
+          (c.thumb?'<img src="'+esc(c.thumb)+'" alt="">':'')+esc(c.name||'未命名')+'</div>';
+      }).join('')+'</div>';
+  }
+  var list=prods.filter(function(p){return CAT==='all'||p.catId===CAT});
+  if(!list.length)html+='<div class="empty">这个分类下没有商品</div>';
+  else html+=list.map(function(p){
+    var n=(p.keys||[]).length;
+    var pk=n>0?('<s>剩余 '+n+' 张</s>'):('<s>已售罄</s>');
+    return '<div class="prod"><div class="prod-l"><div class="prod-nm">'+esc(p.name||'未命名商品')+'</div>'+
+      '<div class="prod-meta">'+(p.type==='res'?'知识资源':'卡密自动发货')+'</div>'+
+      '<div class="prod-price"><i>¥</i>'+esc((Math.round(Number(p.price||0)*100)/100).toFixed(2))+' '+pk+'</div></div>'+
+      '<button class="prod-buy" data-buy="'+esc(p.id)+'">去购买</button></div>';
+  }).join('');
+  html+='</div>';
+  html+='<div class="card"><div class="prow"><span>打开完整店铺页（手机浏览器也能买）</span><a class="link-a" target="_blank" rel="noopener" href="'+esc(pubUrl())+'">打开</a></div>'+
+    '<div class="prow"><span>下载 APK 正式版</span><a class="link-a" target="_blank" rel="noopener" href="'+esc(CUR.apk)+'">下载</a></div></div>';
+  $('pages').innerHTML=html;
 }
 document.addEventListener('click',function(e){
   if(!e.target.closest)return;
-  if(!e.target.closest('#rpBtn'))return;
-  var tx=$('rpTx').value.trim();if(!tx){toast('先写回复内容');return}
-  var list=window.__msgs||[];if(!list.length){toast('没有可回复的留言');return}
-  list[0].reply=tx;
-  sb('/shop',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
-    body:JSON.stringify([{k:'msg',data:{list:list}}])}).then(function(){toast('已回复');$('rpTx').value='';loadMsg();})
-    .catch(function(){toast('回复失败')});
+  var c=e.target.closest('.chip');
+  if(c&&c.getAttribute('data-cat')){CAT=c.getAttribute('data-cat');renderShop();return}
+  var b=e.target.closest('[data-buy]');
+  if(b){location.href=pubUrl();return}
 });
-function renderMusic(){
-  $('pages').innerHTML='<div class="card"><div class="card-h">店铺背景音乐</div>'+
-    '<div class="empty">网页版暂不支持播放本地音频<br>请在漫花鹿Pro APP 里设置</div></div>';
+
+/* ============ 音乐（与 APP 同布局） ============ */
+var MQ={q:'',res:[],song:null,idx:-1};
+function mSave(){try{localStorage.setItem('mhl_web_music',JSON.stringify({q:MQ.q,res:MQ.res.slice(0,30),song:MQ.song,idx:MQ.idx}))}catch(e){}}
+function mLoad(){
+  try{var d=JSON.parse(localStorage.getItem('mhl_web_music')||'null');
+    if(d){MQ.q=d.q||'';MQ.res=d.res||[];MQ.song=d.song||null;MQ.idx=(d.idx==null?-1:d.idx);}
+  }catch(e){}
 }
+function songUrl(id){return 'https://api.injahow.cn/meting/?server=netease&type=url&id='+encodeURIComponent(id)}
+function songPic(pid){if(!pid)return '';return 'https://api.injahow.cn/meting/?server=netease&type=pic&id='+encodeURIComponent(pid)}
+function httpx(u){return String(u||'').replace(/^http:/,'https:')}
+function renderMusic(){
+  var html='<div class="card"><div class="card-h">搜索歌曲 <span class="h2">网易云音乐</span></div>'+
+    '<div class="msearch"><input id="mQ" placeholder="输入歌名 / 歌手" value="'+esc(MQ.q)+'">'+
+    '<button id="mGo">搜索</button></div>';
+  if(!MQ.res.length){
+    html+='<div class="empty">'+(MQ.q?'没有找到结果，换个关键词试试':'输入歌名搜索，点一下就能播放<br>搜索记录会记住，下次不用重输')+'</div>';
+  }else{
+    html+=MQ.res.map(function(s,i){
+      var cov=httpx(s.cover)||songPic(s.pic_id);
+      return '<div class="song'+(MQ.song&&MQ.song.id===s.id?' on':'')+'" data-song="'+i+'">'+
+        (cov?'<img class="cv" src="'+esc(cov)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="cv">♪</div>')+
+        '<div class="sn"><div class="t1">'+esc(s.name)+'</div><div class="t2">'+esc((s.artist||[]).join(' / '))+' · '+esc(s.album||'')+'</div></div>'+
+        '<div class="pl">'+(MQ.song&&MQ.song.id===s.id?'❚❚':'▶')+'</div></div>';
+    }).join('');
+  }
+  html+='</div>';
+  $('pages').innerHTML=html;
+  $('mGo').onclick=function(){doSearch($('mQ').value)};
+  $('mQ').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch($('mQ').value)});
+  if(MQ.song)setPlayerUI();
+}
+function doSearch(q){
+  q=(q||'').trim();
+  if(!q){toast('先输入歌名');return}
+  MQ.q=q;
+  toast('正在搜索…');
+  fetch('https://api.vkeys.cn/v2/music/netease?word='+encodeURIComponent(q))
+    .then(function(r){return r.json()}).then(function(j){
+      var arr=(j&&j.data)||[];
+      if(!Array.isArray(arr))throw new Error('bad');
+      MQ.res=arr.map(function(x){
+        return {id:String(x.id||''),name:x.song||x.name||'',artist:[x.singer||''],album:x.album||'',cover:httpx(x.cover||''),pic_id:''};
+      });
+      mSave();
+      renderMusic();
+      toast(MQ.res.length?('找到 '+MQ.res.length+' 首'):'没有找到');
+    }).catch(function(){toast('搜索失败，检查网络后重试')});
+}
+function setPlayerUI(){
+  var s=MQ.song;
+  $('pName').textContent=s?s.name:'未播放';
+  $('pArtist').textContent=s?((s.artist||[]).join(' / ')||'未知歌手'):'点歌曲开始播放';
+  var cov=httpx(s&&s.cover)||songPic(s&&s.pic_id);
+  $('pCv').innerHTML=cov?'<img src="'+esc(cov)+'" style="width:100%;height:100%;border-radius:12px;object-fit:cover" onerror="this.parentNode.innerHTML=\'♪\'">':'♪';
+  $('pPlay').textContent=$('au').paused?'▶':'❚❚';
+}
+function playSong(i){
+  var s=MQ.res[i];if(!s)return;
+  MQ.idx=i;MQ.song=s;mSave();
+  var au=$('au');
+  au.src=songUrl(s.id);
+  var p=au.play();
+  if(p&&p.catch)p.catch(function(){toast('这首歌暂时没有可用音源，换一首吧');});
+  setPlayerUI();
+  renderMusic();
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest)return;
+  var s=e.target.closest('.song');
+  if(s){playSong(Number(s.getAttribute('data-song')));return}
+});
+$('pPlay').onclick=function(){
+  var au=$('au');
+  if(!MQ.song){if(MQ.res.length)playSong(0);else{toast('先搜索一首歌');go('music')}return}
+  if(!au.src){au.src=songUrl(MQ.song.id)}
+  if(au.paused){au.play().catch(function(){toast('音源不可用，换一首吧')})}else{au.pause()}
+};
+$('pNext').onclick=function(){if(MQ.res.length)playSong((MQ.idx+1)%MQ.res.length)};
+$('pPrev').onclick=function(){if(MQ.res.length)playSong((MQ.idx-1+MQ.res.length)%MQ.res.length)};
+$('au').addEventListener('timeupdate',function(){
+  var au=this;if(!au.duration)return;
+  $('pBar').style.width=(au.currentTime/au.duration*100).toFixed(1)+'%';
+});
+$('au').addEventListener('play',function(){$('pPlay').textContent='❚❚'});
+$('au').addEventListener('pause',function(){$('pPlay').textContent='▶'});
+$('au').addEventListener('ended',function(){if(MQ.res.length)playSong((MQ.idx+1)%MQ.res.length)});
+
+/* ============ 设置（只有更换背景图） ============ */
 function renderSet(){
-  var a=acc()||{user:'未登录'};
-  $('pages').innerHTML='<div class="card"><div class="card-h">账号</div>'+
-    '<div class="prow"><span>网页版账号</span><span class="v">'+esc(a.user)+' · 已登录</span></div>'+
-    '<div class="prow"><span>漫花鹿Pro 账号</span><a class="link-a" href="intent://node#Intent;package=com.manhualu.pro;end">打开 APP</a></div>'+
-    '<div class="prow"><span>账号同步</span><span class="v">云端同步中</span></div></div>'+
-    '<div class="card"><div class="card-h">版本</div>'+
-    '<div class="prow"><span>当前版本</span><span class="v">v'+CUR.ver+'</span></div>'+
-    '<div class="prow"><span>检查更新</span><a class="link-a" id="chkUp" href="#">检查</a></div></div>'+
-    '<div class="card"><div class="card-h">其他</div>'+
+  var hasBg=!!localStorage.getItem('mhl_web_bg');
+  $('pages').innerHTML='<div class="card"><div class="card-h">更换背景图</div>'+
+    '<div class="tx-block" style="color:#8a93a6">选一张本地图片作为网页背景，只保存在这台设备上，不会上传。</div>'+
+    '<div style="margin-top:12px"><button class="btn sm" id="pickBg">'+(hasBg?'更换背景图':'选择背景图')+'</button></div>'+
+    (hasBg?'<div class="prow" style="margin-top:12px"><span>恢复默认背景</span><a class="link-a" id="resetBg" href="#">恢复</a></div>':'')+
+    '</div>'+
+    '<div class="card"><div class="prow"><span>当前版本</span><span class="v">v'+esc(CUR.ver)+'</span></div>'+
+    '<div class="prow"><span>下载 APK 正式版</span><a class="link-a" target="_blank" rel="noopener" href="'+esc(CUR.apk)+'">下载</a></div>'+
     '<div class="prow"><span>退出登录</span><a class="link-a" id="logout" href="#">退出</a></div></div>';
-  $('chkUp').onclick=function(e){e.preventDefault();checkUpdate(true)};
+  $('pickBg').onclick=function(){$('bgFile').click()};
+  var rb=$('resetBg');if(rb)rb.onclick=function(e){e.preventDefault();localStorage.removeItem('mhl_web_bg');applyBg();renderSet();toast('已恢复默认背景')};
   $('logout').onclick=function(e){e.preventDefault();clearAcc();location.reload()};
 }
+$('bgFile').onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var max=1280,w=img.width,h=img.height;
+        if(w>max||h>max){var r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r)}
+        var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        var d=cv.toDataURL('image/jpeg',0.82);
+        localStorage.setItem('mhl_web_bg',d);
+        applyBg();renderSet();toast('背景已更换');
+      }catch(e){toast('图片太大，换一张小一点的')}
+    };
+    img.onerror=function(){toast('这张图读不了，换一张')};
+    img.src=fr.result;
+  };
+  fr.readAsDataURL(f);
+  this.value='';
+};
+function applyBg(){
+  var d=null;try{d=localStorage.getItem('mhl_web_bg')}catch(e){}
+  var app=$('app');
+  if(d){$('bgLayer').style.backgroundImage='url('+d+')';app.classList.add('hasbg')}
+  else{$('bgLayer').style.backgroundImage='';app.classList.remove('hasbg')}
+}
+
+/* ============ 版本检查 ============ */
 function checkUpdate(manual){
-  sb('/shop?select=data&k=eq.app').then(function(rows){
-    var d=(rows&&rows[0]&&rows[0].data)||{};
+  sbGet('app').then(function(d){
+    if(!d)return;
     if(d.ver)CUR.ver=d.ver;if(d.apk)CUR.apk=d.apk;if(d.note)CUR.note=d.note;
-    $('pgVer').textContent='v'+CUR.ver;
+    var el=$('pgVer');if(el)el.textContent='v'+CUR.ver;
+    if(!manual&&(TAB==='home'||TAB==='set'))go(TAB);
     var seen=localStorage.getItem('mhl_web_ver')||'';
     localStorage.setItem('mhl_web_ver',CUR.ver);
     if(manual&&seen===CUR.ver){toast('已是最新版本 v'+CUR.ver);return}
     if(seen&&seen!==CUR.ver){
-      $('updV').textContent='最新版本 '+CUR.ver+'（你当前是 '+seen+'）';
+      $('updV').textContent='最新版本 '+CUR.ver+'（你上次看的是 '+seen+'）';
       $('updT').textContent=CUR.note||'网页版已同步到最新版本。';
       $('updDl').href=CUR.apk;
       $('upd').classList.add('on');
@@ -388,10 +660,13 @@ function checkUpdate(manual){
   }).catch(function(){if(manual)toast('检查更新失败')});
 }
 $('updGo').onclick=function(){$('upd').classList.remove('on');location.reload()};
-/* 启动：永远先显示登录页；有上次账号给一个免密入口；同时校验线上版本号 */
+
+/* ============ 启动 ============ */
+mLoad();
 (function(){
   fetch(CLOUD+'/pub',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-    if(j&&j.ver){CUR.ver=j.ver;if(j.apk)CUR.apk=j.apk;var el=$('pgVer');if(el)el.textContent='v'+j.ver;}
+    var el=document.getElementById('pubAnn');
+    if(el&&j&&j.notice){el.innerHTML='<b style="color:#2f6df6">进服公告</b><br>'+esc(j.notice).replace(/\n/g,'<br>');el.style.display='block';}
   }).catch(function(){});
   var a=acc();
   if(a&&a.token&&a.user){
@@ -403,11 +678,10 @@ $('updGo').onclick=function(){$('upd').classList.remove('on');location.reload()}
       card.appendChild(b);
     }
   }
-  var lg=$('login');if(lg){lg.style.display='block'}
+  var lg=$('login');if(lg)lg.style.display='block';
   $('app').classList.remove('on');
+  if(MQ.song)setPlayerUI();
 })();
-
-
 </script>
 </body>
 </html>
