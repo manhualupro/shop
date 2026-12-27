@@ -73,6 +73,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 .vpill{font-size:11px;font-weight:800;color:#2f6df6;background:rgba(47,109,246,.10);border:1px solid rgba(47,109,246,.18);
  padding:4px 9px;border-radius:999px;white-space:nowrap}
 #app.hasbg .vpill{color:#dbe8ff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28)}
+.bar-out{font-size:12.5px;font-weight:800;color:#2f6df6;background:rgba(47,109,246,.10);border:1px solid rgba(47,109,246,.18);padding:5px 11px;border-radius:999px;white-space:nowrap;cursor:pointer}
+#app.hasbg .bar-out{color:#fff;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
 #pages{position:relative;z-index:2;flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 132px}
 
 /* 液态玻璃导航坞 */
@@ -234,7 +236,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
   <div class="topbar">
     <img class="lg-ico" id="barIcon" src="appicon.png" alt="">
     <div class="tt"><div class="n1" id="barName">漫花鹿 Pro</div><div class="n2" id="barSub">网页版 · 与 APP 同步</div></div>
-    <div class="vpill" id="pgVer">v1.8.100</div>
+    <div class="vpill" id="pgVer">v1.8.102</div>
+    <button class="bar-out" id="barOut" style="display:none">退出</button>
   </div>
   <div id="pages"></div>
   <div class="player" id="player">
@@ -272,18 +275,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 <input type="file" id="avaFile" accept="image/*" style="display:none">
 
 <script>
-var CLOUD='https://manhualu-cloud.netlify.app';
+var CLOUD='https://manhualu-api.netlify.app';
+var CLOUD_BK='https://manhualu-cloud.netlify.app';
 var SBR='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1/shop';
 var SBK='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
 var PUB='https://manhualupro.github.io/shop/';
-var CUR={ver:'1.8.101',apk:'https://aka.doubaocdn.com/s/UqTgwt8FD6',note:'1.8.101：设置里新增「用户登录日志」，显示用户手机和登录时间。'};
+var CUR={ver:'1.8.102',apk:'https://aka.doubaocdn.com/s/UqTgwt8FD6',note:'1.8.101：设置里新增「用户登录日志」，显示用户手机和登录时间。'};
 var DB=null,S=null,SHOPID='',TAB='home',CAT='all',LOADED=false;
 var MSG=[];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function uid(){return Math.random().toString(36).slice(2,9)}
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){e.classList.remove('on')},1900)}
-function cFetch(path,opt){return fetch(CLOUD+path,opt||{}).then(function(r){return r.json()})}
+function cFetch(path,opt){
+  return fetch(CLOUD+path,opt||{}).then(function(r){return r.json()}).catch(function(){
+    return fetch(CLOUD_BK+path,opt||{}).then(function(r){return r.json()});
+  });
+}
 function sbGet(k){
   return fetch(SBR+'?select=data&k=eq.'+encodeURIComponent(k),{headers:{apikey:SBK,Authorization:'Bearer '+SBK}})
     .then(function(r){return r.ok?r.json():[]}).then(function(rows){return (rows&&rows[0]&&rows[0].data)||null});
@@ -397,7 +405,7 @@ $('sendCode').onclick=function(){
 $('doCode').onclick=function(){
   var e=($('ce').value||'').trim(),c=($('cc').value||'').trim();
   if(!e||!c){toast('填邮箱和验证码');return}
-  cFetch('/codeLogin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,code:c})})
+  cFetch('/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,code:c})})
     .then(function(r){ if(!r||!r.ok){toast((r&&r.msg)||'验证码不对');return}
       setAcc({user:r.username,token:r.token,at:Date.now()});logLogin(r.username,r.username,'邮箱验证码');toast('登录成功');enterApp();})
     .catch(function(){toast('网络不通')});
@@ -511,19 +519,54 @@ function keyOfDB(db){
   var a=acc(); if(!a||!a.user||!db||!db.users)return '';
   var k=String(a.user); if(db.users[k])return k;
   var kl=k.toLowerCase(); if(db.users[kl])return kl;
-  var f=''; Object.keys(db.users).forEach(function(x){ if(!f&&String(db.users[x].name||'').toLowerCase()===kl)f=x });
+  var ks=Object.keys(db.users),f='';
+  ks.forEach(function(x){
+    if(f)return; var u=db.users[x]||{};
+    var nm=String(u.name||'').toLowerCase(), em=String(u.email||'').toLowerCase();
+    if(String(x).toLowerCase()===kl||nm===kl||em===kl||(em&&em.split('@')[0]===kl))f=x;
+  });
+  if(!f&&ks.length===1)f=ks[0];
+  if(!f&&db.current&&db.users[db.current])f=db.current;
   return f;
 }
 function myKey(){ return keyOfDB(DB) }
 function myUser(){ var k=myKey(); return (k&&DB&&DB.users)?DB.users[k]:null }
+var ACCT=null;
+function acctRowKey(u){
+  var e=(u&&u.email)||''; if(e)return 'acct:'+String(e).toLowerCase();
+  var a=acc(); if(a&&a.user){ var x=String(a.user).toLowerCase(); if(x.indexOf('@')>0)return 'acct:'+x; return 'acct:'+x.replace(/[^a-z0-9]/g,'')+'@manhualu.local'; }
+  return '';
+}
+function loadAcctAva(u){
+  var k=acctRowKey(u); if(!k)return;
+  sbGet(k).then(function(d){ if(d&&(d.avatar||d.name)){ ACCT=d; try{syncBarAvatar()}catch(e){} } }).catch(function(){});
+}
 function myAvatar(){
   var u=myUser(); if(u&&u.avatar)return u.avatar;
+  if(ACCT&&ACCT.avatar)return ACCT.avatar;
   if(S&&S.avatar)return S.avatar;
   return '';
 }
 function syncBarAvatar(){
   var el=$('barIcon'); if(!el)return;
-  var a=myAvatar(); el.src=a||'appicon.png';
+  var u=myUser()||{}; var a='';
+  if(TAB==='shop'){ a=(S&&S.avatar)||myAvatar()||''; } else { a=myAvatar()||(S&&S.avatar)||''; }
+  el.src=a||'appicon.png';
+  var n1=$('barName'),n2=$('barSub'),ob=$('barOut');
+  var uname=u.name||(acc()&&acc().user)||'';
+  if(TAB==='shop'){
+    if(n1)n1.textContent=(S&&S.name)||'漫花鹿 Pro';
+    if(n2)n2.textContent=(S&&S.slug)?('店铺 '+S.slug):'网页版 · 与 APP 同步';
+    if(ob)ob.style.display='none';
+  }else if(TAB==='home'){
+    if(n1)n1.textContent=uname||'漫花鹿 Pro';
+    if(n2)n2.textContent=u.email?u.email:'未绑定邮箱，请绑定后可用邮箱登录';
+    if(ob)ob.style.display='';
+  }else{
+    if(n1)n1.textContent=uname||(S&&S.name)||'漫花鹿 Pro';
+    if(n2)n2.textContent=(S&&S.slug)?('店铺 '+S.slug):'网页版 · 与 APP 同步';
+    if(ob)ob.style.display='none';
+  }
 }
 function applyCloudPrefs(){
   try{ syncBarAvatar(); }catch(e){}
@@ -564,7 +607,8 @@ function loadData(){
       var db=null;try{db=JSON.parse((d&&d.data)||'')}catch(e){}
       if(db&&db.shops)DB=db;
       try{applyCloudPrefs()}catch(e){}
-      var u=(DB&&DB.users&&DB.users[String(a.user||'').toLowerCase()])||null;
+      var u=(DB&&DB.users&&DB.users[String(a.user||'').toLowerCase()])||myUser();
+      try{loadAcctAva(u)}catch(e){}
       var sid=(u&&u.shopId)||'';
       if(!sid&&DB&&DB.shops){var ks=Object.keys(DB.shops);if(ks.length)sid=ks[0];}
       if(sid&&!SHOPID)SHOPID=sid;
@@ -586,9 +630,6 @@ function pullShop(tries){
   });
 }
 function renderAll(){
-  var name=(S&&S.name)||'漫花鹿 Pro';
-  $('barName').textContent=name;
-  $('barSub').textContent=(S&&S.slug?('店铺 '+S.slug):'网页版 · 与 APP 同步');
   syncBarAvatar();
   $('pgVer').textContent='v'+CUR.ver;
   go(TAB);
@@ -601,6 +642,7 @@ function go(t){
   var nvs=document.querySelectorAll('.dock .nv');
   for(var i=0;i<nvs.length;i++)nvs[i].classList.toggle('on',nvs[i].getAttribute('data-nav')===t);
   $('player').classList.toggle('on',t==='music');
+  try{syncBarAvatar()}catch(e){}
   $('pages').style.paddingBottom=(t==='music'?'188px':'132px');
   if(t==='home')renderHome();
   else if(t==='shop')renderShop();
@@ -619,40 +661,41 @@ function verBlock(){
     '<div class="prow"><span>下载 APK 正式版</span><a class="link-a" href="'+esc(CUR.apk)+'" target="_blank" rel="noopener">下载</a></div>';
 }
 function renderHome(){
-  var s=S;
-  var prods=((s&&s.prods)||[]).length;
-  var sales=((s&&s.sales)||0);
-  var bond=Math.round(Number((s&&s.bond)||0)*10)/10;
-  var left=((s&&s.prods)||[]).reduce(function(a,p){return a+((p.keys||[]).length)},0);
+  var u=myUser()||{};
   var html='';
-  if(!s){
-    html+='<div class="card"><div class="card-h">我的店铺</div>'+
-      '<div class="empty">'+(LOADED?'还没有读取到店铺<br>确认账号已绑定店铺，或用 ?s=店铺后缀 打开':'正在同步店铺…')+'</div></div>';
-  }else{
-    html+='<div class="card"><div class="card-h">我的店铺 <span class="h2">'+(s.slug?'/shop/'+esc(s.slug):'未绑定')+'</span></div>'+
-      '<div class="shop-hero"><div class="shop-av">'+(s.avatar?'<img src="'+esc(s.avatar)+'" style="width:100%;height:100%;border-radius:16px;object-fit:cover">':esc(String(s.name||'漫').slice(0,1)))+'</div>'+
-      '<div class="shop-m"><div class="shop-nm">'+esc(s.name||'未命名店铺')+
-        (s.certGold?' <span class="tag gold">官方认证</span>':(s.cert?' <span class="tag green">已认证</span>':''))+'</div>'+
-      '<div class="shop-sl">商品 '+prods+' · 剩余卡密 '+left+' 张</div></div></div>'+
-      '<div class="stat3"><div><b>'+prods+'</b><span>商品</span></div><div><b>'+sales+'</b><span>成交</span></div><div><b>'+bond+'</b><span>保证金(元)</span></div></div></div>';
-  }
-
-  html+='<div class="card"><div class="card-h">进服公告 <span class="h2">与 APP 同步</span></div><div class="tx-block" id="homeAnn">加载中…</div></div>';
-  html+='<div class="card"><div class="card-h">更新公告 <span class="h2">v'+esc(CUR.ver)+'</span></div>'+
+  html+='<div class="card"><div class="card-h">公告：</div><div class="tx-block" id="homeAnn">加载中…</div></div>';
+  html+='<div class="card"><div class="card-h">更新公告： <span class="h2">v'+esc(CUR.ver)+'</span></div>'+
     '<div class="tx-block">'+esc(CUR.note||'网页版已同步到最新版本，店铺、公告、音乐布局与 APP 一致。')+'</div>'+
-    '<div style="margin-top:12px"><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(CUR.apk)+'" target="_blank" rel="noopener">下载 APK 正式版 v'+esc(CUR.ver)+'</a></div></div>';
+    '<div style="margin-top:12px"><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(CUR.apk)+'" target="_blank" rel="noopener">下载最新版本 '+esc(CUR.ver)+'</a></div>'+
+    '<div class="note" style="text-align:center;margin-top:8px">当前版本 v'+esc(CUR.ver)+'</div></div>';
+  var now=MQ.song?('♪ '+esc(MQ.song.name||'')+((MQ.song.artist&&MQ.song.artist.length)?(' - '+esc(MQ.song.artist.join(' / '))):'')):'还没在听歌';
+  html+='<div class="card"><div class="card-h">正在听 <span class="h2" id="homeGoMusic" style="cursor:pointer">去听歌 ›</span></div>'+
+    '<div class="tx-block" id="homeNow">'+now+'</div></div>';
   html+='<div class="card"><div class="card-h">快捷入口</div>'+
+    '<div class="prow"><span>店铺页面</span><a class="link-a" href="#" id="goShopPage">进入店铺</a></div>'+
     '<div class="prow"><span>公网店铺页</span><a class="link-a" target="_blank" rel="noopener" href="'+esc(pubUrl())+'">打开</a></div>'+
     '<div class="prow"><span>订单查询</span><a class="link-a" target="_blank" rel="noopener" href="'+PUB+'order.html?shop='+encodeURIComponent(SHOPID)+'">查询</a></div>'+
     verBlock()+'</div>';
   $('pages').innerHTML=html;
   loadAnn();
+  var gm=$('homeGoMusic'); if(gm)gm.onclick=function(){go('music')};
+  var gs=$('goShopPage'); if(gs)gs.onclick=function(e){e.preventDefault();go('shop')};
 }
 function pubUrl(){return PUB+encodeURIComponent((S&&S.slug)||SHOPID||'')+(SHOPID?('?s='+encodeURIComponent(SHOPID)):'')}
+function myShopNotice(){
+  try{
+    if(!DB||!DB.shops)return '';
+    var u=myUser(); var sp=null;
+    if(u&&u.shopId&&DB.shops[u.shopId])sp=DB.shops[u.shopId];
+    if(!sp&&SHOPID&&DB.shops[SHOPID])sp=DB.shops[SHOPID];
+    if(!sp){var ks=Object.keys(DB.shops);if(ks.length)sp=DB.shops[ks[0]];}
+    return sp?String(sp.notice||'').trim():'';
+  }catch(e){return ''}
+}
 function loadAnn(){
   var el=$('homeAnn'); if(!el) return;
   var show=function(t){ el.innerHTML=esc(t).replace(/\n/g,'<br>'); };
-  var sNotice=(S&&S.notice)?String(S.notice).trim():'';
+  var sNotice=String(myShopNotice()||((S&&S.notice)?String(S.notice).trim():'')||'').trim();
   sbGet('chan-cfg').then(function(d){
     var n=((d&&d.notice)||'').trim();
     if(n) show(n);
@@ -847,6 +890,7 @@ $('bgFile').onchange=function(){
   fr.readAsDataURL(f);
 };
 $('barIcon').onclick=function(){ $('avaFile').click() };
+$('barOut').onclick=function(){ clearAcc(); location.reload() };
 $('avaFile').onchange=function(){
   var f=this.files&&this.files[0];this.value='';if(!f)return;
   var a=acc();
