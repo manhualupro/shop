@@ -82,8 +82,19 @@ function getRow(k){
   return fetch(SB+'?select=data&k=eq.'+encodeURIComponent(k),{headers:H(),cache:'no-store'})
     .then(function(r){return r.ok?r.json():[]}).then(function(a){return (a&&a[0]&&a[0].data)||null}).catch(function(){return null});
 }
-function show(d,name){
-  if(!d){ document.getElementById('res').classList.remove('on'); document.getElementById('empty').classList.add('on'); return }
+var DEFAVA='https://manhualupro.github.io/shop/appicon.png';
+function show(d,name,isDef){
+  if(!d&&!isDef){ document.getElementById('res').classList.remove('on'); document.getElementById('empty').classList.add('on'); return }
+  if(!d||isDef){
+    var bx=document.getElementById('ava');
+    bx.innerHTML='<img src="'+DEFAVA+'" alt="">'; bx.style.background='#fff';
+    document.getElementById('nm').textContent=name||'';
+    document.getElementById('em').textContent='云端还没有头像记录 · 显示漫花鹿默认头像';
+    document.getElementById('tm').textContent='';
+    document.getElementById('empty').classList.remove('on');
+    document.getElementById('res').classList.add('on');
+    return;
+  }
   var av=String(d.avatar||'');
   var box=document.getElementById('ava');
   if(av){ box.innerHTML='<img src="'+av.replace(/"/g,'&quot;')+'" alt="">'; box.style.background='#fff'; }
@@ -104,7 +115,7 @@ function query(name){
   var k=name.toLowerCase();
   var btn=document.getElementById('go'); btn.textContent='查询中…'; btn.disabled=true;
   getRow('avatar:'+k).then(function(d){
-    if(d&&(d.avatar||d.name)){ show(d,name); done(); return; }
+    if(d&&(d.avatar||d.name)){ show(d,name,false); done(); return; }
     /* 退一步：从账号公开档案里找（acct:<邮箱>） */
     return fetch(SB+'?select=k,data&k=like.acct:*&limit=200',{headers:H(),cache:'no-store'})
       .then(function(r){return r.ok?r.json():[]}).then(function(rows){
@@ -113,9 +124,9 @@ function query(name){
           var dd=x.data||{};
           if(!hit&&String(dd.name||'').toLowerCase()===k)hit=dd;
         });
-        show(hit||null,name); done();
+        show(hit||null,name,true); done();
       });
-  }).catch(function(){show(null,name);done()});
+  }).catch(function(){show(null,name,true);done()});
   function done(){ btn.textContent='查询头像'; btn.disabled=false; }
 }
 document.getElementById('go').onclick=function(){query(document.getElementById('u').value)};
