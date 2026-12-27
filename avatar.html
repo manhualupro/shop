@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>漫花鹿 Pro · 头像查询</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#241d26}
+body{background:#fdeef4;position:relative;isolation:isolate;padding:22px 18px 40px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(60% 42% at 16% 4%,rgba(255,186,212,.9),transparent 72%),
+  radial-gradient(56% 40% at 88% 16%,rgba(212,198,255,.78),transparent 74%),
+  radial-gradient(72% 52% at 52% 102%,rgba(196,222,255,.86),transparent 72%),
+  linear-gradient(168deg,#fff6f9,#f6ebff 52%,#eaf2ff)}
+.glass{background:linear-gradient(118deg,rgba(255,255,255,.56),rgba(255,255,255,.10) 36%,rgba(255,255,255,0) 56%,rgba(255,255,255,.30)),rgba(255,255,255,.24);
+ border:1px solid rgba(255,255,255,.86);border-radius:24px;
+ -webkit-backdrop-filter:blur(22px) saturate(175%);backdrop-filter:blur(22px) saturate(175%);
+ box-shadow:0 14px 34px rgba(103,74,110,.13),inset 0 1px 0 rgba(255,255,255,.94)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:16px}
+.logo{width:40px;height:40px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 6px 14px rgba(255,95,143,.24)}
+.tt{font-size:15px;font-weight:800}
+.ts{font-size:11px;color:#7d7386;margin-top:2px}
+.card{padding:18px 16px}
+.h1{font-size:18px;font-weight:800}
+.sub{font-size:12.5px;color:#6f6679;margin-top:6px;line-height:1.6}
+label{display:block;font-size:12px;color:#7d7386;margin:16px 0 6px;font-weight:600}
+input{width:100%;padding:13px;font-size:15.5px;border-radius:14px;border:1px solid rgba(255,255,255,.94);background:rgba(255,255,255,.62);outline:none}
+input:focus{border-color:rgba(255,95,143,.5);box-shadow:0 0 0 3px rgba(255,95,143,.12)}
+.btn{width:100%;margin-top:14px;padding:14px;font-size:15.5px;font-weight:800;color:#fff;border:0;border-radius:16px;
+ background:linear-gradient(135deg,#ff86b4,#ff4f92);box-shadow:0 10px 22px rgba(255,79,146,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.res{margin-top:16px;display:none}
+.res.on{display:block}
+.ava{width:132px;height:132px;margin:18px auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-size:56px;font-weight:800;color:#fff;background:linear-gradient(140deg,#ffa7c8,#ff5f9e);overflow:hidden;
+ box-shadow:0 14px 34px rgba(255,79,146,.30),inset 0 1px 0 rgba(255,255,255,.6)}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.nm{text-align:center;font-size:19px;font-weight:800}
+.em{text-align:center;font-size:12px;color:#847b8d;margin-top:6px}
+.tm{text-align:center;font-size:11.5px;color:#9a91a2;margin-top:8px;line-height:1.7}
+.empty{margin-top:16px;font-size:13px;color:#8a5f70;text-align:center;line-height:1.8;display:none}
+.empty.on{display:block}
+.note{margin-top:14px;font-size:11.5px;color:#847b8d;line-height:1.75}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(34,28,40,.86);color:#fff;font-size:13px;padding:10px 16px;border-radius:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="glass top">
+  <div class="logo">鹿</div>
+  <div><div class="tt">漫花鹿 Pro</div><div class="ts">头像查询 · 云端存储</div></div>
+</div>
+
+<div class="glass card">
+  <div class="h1">查我的漫花鹿头像</div>
+  <div class="sub">输入漫花鹿用户名，就能看到当前存在云端的头像。换过头像也一样，这里永远是最新的那一张。</div>
+  <label>用户名</label>
+  <input id="u" placeholder="例如 1234" autocapitalize="off" autocorrect="off">
+  <button class="btn" id="go">查询头像</button>
+
+  <div class="res" id="res">
+    <div class="ava" id="ava">鹿</div>
+    <div class="nm" id="nm"></div>
+    <div class="em" id="em"></div>
+    <div class="tm" id="tm"></div>
+  </div>
+  <div class="empty" id="empty">云端还没有这个用户名的头像记录。<br>先在漫花鹿里登录并换个头像，就会自动存到云端。</div>
+
+  <div class="note">地址可以直接带用户名：<br><b id="demo">avatar.html?u=1234</b></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var SB='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1/shop';
+var KEY='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
+function H(){return {'apikey':KEY,'Authorization':'Bearer '+KEY}}
+function qs(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1]):''}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='toast on';setTimeout(function(){t.className='toast'},1800)}
+function getRow(k){
+  return fetch(SB+'?select=data&k=eq.'+encodeURIComponent(k),{headers:H(),cache:'no-store'})
+    .then(function(r){return r.ok?r.json():[]}).then(function(a){return (a&&a[0]&&a[0].data)||null}).catch(function(){return null});
+}
+function show(d,name){
+  if(!d){ document.getElementById('res').classList.remove('on'); document.getElementById('empty').classList.add('on'); return }
+  var av=String(d.avatar||'');
+  var box=document.getElementById('ava');
+  if(av){ box.innerHTML='<img src="'+av.replace(/"/g,'&quot;')+'" alt="">'; box.style.background='#fff'; }
+  else { box.innerHTML=''; box.textContent=(String(d.name||name||'鹿')).slice(0,1)||'鹿'; box.style.background='linear-gradient(140deg,#ffa7c8,#ff5f9e)'; }
+  document.getElementById('nm').textContent=d.name||name||'';
+  var em=String(d.email||'');
+  document.getElementById('em').textContent=em?(em.replace(/(.{2}).+(@.*)/,'$1***$2')):'未绑定邮箱';
+  var t=d.ts?new Date(d.ts):null;
+  document.getElementById('tm').textContent=t?('云端更新时间 '+t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)+' '+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)):'';
+  document.getElementById('empty').classList.remove('on');
+  document.getElementById('res').classList.add('on');
+}
+function query(name){
+  name=String(name||'').trim();
+  if(!name){toast('先输入用户名');return}
+  document.getElementById('u').value=name;
+  document.getElementById('demo').textContent='avatar.html?u='+name;
+  var k=name.toLowerCase();
+  var btn=document.getElementById('go'); btn.textContent='查询中…'; btn.disabled=true;
+  getRow('avatar:'+k).then(function(d){
+    if(d&&(d.avatar||d.name)){ show(d,name); done(); return; }
+    /* 退一步：从账号公开档案里找（acct:<邮箱>） */
+    return fetch(SB+'?select=k,data&k=like.acct:*&limit=200',{headers:H(),cache:'no-store'})
+      .then(function(r){return r.ok?r.json():[]}).then(function(rows){
+        var hit=null;
+        (rows||[]).forEach(function(x){
+          var dd=x.data||{};
+          if(!hit&&String(dd.name||'').toLowerCase()===k)hit=dd;
+        });
+        show(hit||null,name); done();
+      });
+  }).catch(function(){show(null,name);done()});
+  function done(){ btn.textContent='查询头像'; btn.disabled=false; }
+}
+document.getElementById('go').onclick=function(){query(document.getElementById('u').value)};
+document.getElementById('u').addEventListener('keydown',function(e){if(e.key==='Enter')query(this.value)});
+var init=qs('u'); if(init)query(init);
+</script>
+</body>
+</html>
