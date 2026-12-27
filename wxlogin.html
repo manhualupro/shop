@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>漫花鹿 Pro · 微信登录确认</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#241d26}
+body{background:#fdeef4;position:relative;isolation:isolate;padding:22px 18px 34px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(60% 42% at 16% 4%,rgba(255,186,212,.9),transparent 72%),
+  radial-gradient(56% 40% at 88% 16%,rgba(212,198,255,.78),transparent 74%),
+  radial-gradient(72% 52% at 52% 102%,rgba(196,222,255,.86),transparent 72%),
+  linear-gradient(168deg,#fff6f9,#f6ebff 52%,#eaf2ff)}
+.glass{background:linear-gradient(118deg,rgba(255,255,255,.56),rgba(255,255,255,.10) 36%,rgba(255,255,255,0) 56%,rgba(255,255,255,.30)),rgba(255,255,255,.24);
+ border:1px solid rgba(255,255,255,.86);border-radius:24px;
+ -webkit-backdrop-filter:blur(22px) saturate(175%);backdrop-filter:blur(22px) saturate(175%);
+ box-shadow:0 14px 34px rgba(103,74,110,.13),inset 0 1px 0 rgba(255,255,255,.94)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:16px}
+.logo{width:40px;height:40px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 6px 14px rgba(255,95,143,.24)}
+.tt{font-size:15px;font-weight:800}
+.ts{font-size:11px;color:#7d7386;margin-top:2px}
+.card{padding:18px 16px}
+.h1{font-size:19px;font-weight:800;letter-spacing:.3px}
+.sub{font-size:12.5px;color:#6f6679;margin-top:6px;line-height:1.65}
+.who{display:flex;align-items:center;gap:11px;margin:16px 0 4px;padding:12px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}
+.who .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,#ff9fc2,#ff5f9e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.who .nm{font-size:14.5px;font-weight:700}
+.who .em{font-size:11.5px;color:#8b8194;margin-top:2px}
+label{display:block;font-size:12px;color:#7d7386;margin:14px 0 6px;font-weight:600}
+input{width:100%;padding:12px 13px;font-size:15px;border-radius:14px;border:1px solid rgba(255,255,255,.94);background:rgba(255,255,255,.62);outline:none}
+input:focus{border-color:rgba(255,95,143,.5);box-shadow:0 0 0 3px rgba(255,95,143,.12)}
+.btn{width:100%;margin-top:16px;padding:14px;font-size:15.5px;font-weight:800;color:#fff;border:0;border-radius:16px;
+ background:linear-gradient(135deg,#ff86b4,#ff4f92);box-shadow:0 10px 22px rgba(255,79,146,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.ghost{background:rgba(255,255,255,.6);color:#3a3340;border:1px solid rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(103,74,110,.08)}
+.tabs{display:flex;gap:8px;margin-top:6px}
+.tabs button{flex:1;padding:10px;font-size:13px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.45);color:#6b6172;font-weight:700}
+.tabs button.on{background:rgba(255,95,143,.16);border-color:rgba(255,95,143,.42);color:#e0457b}
+.note{margin-top:14px;font-size:11.5px;color:#847b8d;line-height:1.7}
+.ok{text-align:center;padding:26px 8px 10px}
+.ok .ico{width:74px;height:74px;margin:0 auto;border-radius:50%;background:linear-gradient(140deg,#ffa4c7,#ff4f92);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(255,79,146,.35)}
+.ok .t1{font-size:19px;font-weight:800;margin-top:16px}
+.ok .t2{font-size:13px;color:#6f6679;margin-top:8px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(34,28,40,.86);color:#fff;font-size:13px;padding:10px 16px;border-radius:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="glass top">
+  <div class="logo">鹿</div>
+  <div><div class="tt">漫花鹿 Pro</div><div class="ts">微信扫码登录确认</div></div>
+</div>
+
+<div class="glass card" id="main">
+  <div id="content">
+    <div class="h1">确认登录 · 漫花鹿 Pro</div>
+    <div class="sub">你正在用微信扫码登录漫花鹿 Pro。确认后，手机上的漫花鹿 Pro 会自动登录，网页版也会同步到同一个账号。</div>
+    <div class="who" id="who">
+      <div class="av">微</div>
+      <div><div class="nm" id="whoName">微信用户</div><div class="em" id="whoSub">首次扫码会自动创建一个漫花鹿账号</div></div>
+    </div>
+
+    <div class="tabs">
+      <button id="tabNew" class="on">新建微信账号</button>
+      <button id="tabBind">绑定已有账号</button>
+    </div>
+
+    <div id="paneNew">
+      <label>昵称（可不改，之后在漫花鹿里也能改）</label>
+      <input id="nick" maxlength="12" placeholder="微信用户">
+    </div>
+
+    <div id="paneBind" style="display:none">
+      <label>漫花鹿用户名</label>
+      <input id="bu" autocomplete="username" placeholder="例如 1234">
+      <label>密码</label>
+      <input id="bp" type="password" autocomplete="current-password" placeholder="登录密码">
+      <div class="note">绑定后，下次微信扫一扫就直接进这个账号，头像、名字、店铺、订单全都还是你原来的。</div>
+    </div>
+
+    <button class="btn" id="go">确认登录</button>
+    <button class="btn ghost" id="no">取消</button>
+    <div class="note">如果不是你本人操作，请点取消。二维码 3 分钟内有效。</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var SB='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1/shop';
+var KEY='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
+var API='https://manhualu-api.netlify.app';
+var qs=function(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1]):''};
+var CODE=qs('c'), TAB='new', DONE=false;
+function H(extra){var h={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'};if(extra)for(var k in extra)h[k]=extra[k];return h}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='toast on';setTimeout(function(){t.className='toast'},1800)}
+function wxToken(){
+  var t='';try{t=localStorage.getItem('mhl_wx_token')||''}catch(e){}
+  if(!t){t='WX'+Math.random().toString(36).slice(2,8).toUpperCase()+Date.now().toString(36).slice(-4).toUpperCase();try{localStorage.setItem('mhl_wx_token',t)}catch(e){}}
+  return t;
+}
+function put(data){
+  return fetch(SB,{method:'POST',headers:H({'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify([{k:'wxq_'+CODE,data:data}])}).then(function(r){return r.ok});
+}
+document.getElementById('tabNew').onclick=function(){TAB='new';this.classList.add('on');document.getElementById('tabBind').classList.remove('on');document.getElementById('paneNew').style.display='';document.getElementById('paneBind').style.display='none'};
+document.getElementById('tabBind').onclick=function(){TAB='bind';this.classList.add('on');document.getElementById('tabNew').classList.remove('on');document.getElementById('paneBind').style.display='';document.getElementById('paneNew').style.display='none'};
+document.getElementById('no').onclick=function(){put({st:'deny',wx:wxToken()});document.getElementById('content').innerHTML='<div class="ok"><div class="ico">×</div><div class="t1">已取消</div><div class="t2">没有登录任何账号，可以关掉这个页面了。</div></div>'};
+document.getElementById('go').onclick=function(){
+  if(DONE)return; if(!CODE){toast('二维码无效，请在漫花鹿里重新打开');return}
+  var tk=wxToken();
+  if(TAB==='bind'){
+    var u=document.getElementById('bu').value.trim(), p=document.getElementById('bp').value;
+    if(!u||!p){toast('请填用户名和密码');return}
+    DONE=true; this.textContent='正在登录…';
+    fetch(API+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})})
+    .then(function(r){return r.json()})
+    .then(function(r){
+      if(!r||!r.ok){DONE=false;document.getElementById('go').textContent='确认登录';toast('用户名或密码不对');return}
+      return put({st:'ok',wx:tk,nick:u,bindUser:String(r.username||u),bindTok:String(r.token||'')}).then(function(){
+        finish('已绑定并登录：'+u);
+      });
+    }).catch(function(){DONE=false;toast('网络不通，稍后再试')});
+  }else{
+    var nick=document.getElementById('nick').value.trim();
+    DONE=true; this.textContent='正在登录…';
+    put({st:'ok',wx:tk,nick:nick,bindUser:'',bindTok:''}).then(function(){ finish('微信账号已确认'||'') }).catch(function(){DONE=false;toast('网络不通，稍后再试')});
+  }
+};
+function finish(msg){
+  document.getElementById('content').innerHTML='<div class="ok"><div class="ico">✓</div><div class="t1">登录成功</div><div class="t2">'+msg+'<br>回到漫花鹿 Pro，手机上已经自动登录了。</div></div>';
+  setTimeout(function(){try{window.close()}catch(e){}},600);
+}
+if(!CODE){document.getElementById('content').innerHTML='<div class="ok"><div class="ico">!</div><div class="t1">二维码无效</div><div class="t2">请回到漫花鹿 Pro 点「微信扫码登录」重新生成二维码。</div></div>'}
+else{ put({st:'scan',wx:wxToken()}); }
+</script>
+</body>
+</html>
