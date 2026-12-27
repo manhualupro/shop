@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>漫花鹿头像 API</title>
+<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:20px;color:#241d26;background:#fdeef4}pre{white-space:pre-wrap;word-break:break-all;background:#fff;padding:12px;border-radius:12px;font-size:12px;line-height:1.6}</style>
+</head>
+<body>
+<h3 style="margin:0 0 8px">漫花鹿 Pro · 头像 API</h3>
+<div style="font-size:13px;color:#666">GET 参数：u=用户名（也可以用 name= 或 email=）；返回 JSON。</div>
+<pre id="out">加载中…</pre>
+<script>
+var SB='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1/shop';
+var KEY='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
+var DEF='https://manhualupro.github.io/shop/appicon.png';
+function H(){return {'apikey':KEY,'Authorization':'Bearer '+KEY}}
+function q(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g,' ')):''}
+function out(o){var s=JSON.stringify(o);document.getElementById('out').textContent=s;return s}
+function getRow(k){
+  return fetch(SB+'?select=data&k=eq.'+encodeURIComponent(k),{headers:H(),cache:'no-store'})
+    .then(function(r){return r.ok?r.json():[]}).then(function(a){return (a&&a[0]&&a[0].data)||null}).catch(function(){return null});
+}
+(function(){
+  var u=(q('u')||q('name')||q('email')||'').trim();
+  if(!u){ out({ok:0,code:'NO_USER',msg:'缺少参数，用法：avatar-api.html?u=用户名'}); return; }
+  var k=u.toLowerCase();
+  getRow('avatar:'+k).then(function(d){
+    if(d&&d.avatar){
+      out({ok:1,u:k,name:d.name||u,avatar:d.avatar,ts:d.ts||'',def:DEF});
+      return;
+    }
+    if(d&&d.name){ /* 有记录但没头像 */
+      out({ok:1,u:k,name:d.name,avatar:'',def:DEF,exists:false,msg:'该账号还没存过头像，用 def 默认头像'});
+      return;
+    }
+    /* 退一步：从账号公开档案 acct:<邮箱> 里按 用户名/邮箱 找 */
+    fetch(SB+'?select=k,data&k=like.acct:*&limit=300',{headers:H(),cache:'no-store'})
+    .then(function(r){return r.ok?r.json():[]}).then(function(rows){
+      var hit=null;
+      (rows||[]).forEach(function(x){
+        var dd=x.data||{};
+        var nm=String(dd.name||'').toLowerCase(), em=String(dd.email||'').toLowerCase();
+        if(!hit&&(nm===k||em===k)) hit=dd;
+      });
+      if(hit&&hit.avatar){
+        out({ok:1,u:k,name:hit.name||u,avatar:hit.avatar,ts:hit.ts||'',src:'acct',def:DEF});
+      }else if(hit){
+        out({ok:1,u:k,name:hit.name||u,avatar:'',def:DEF,exists:false,msg:'该账号还没存过头像，用 def 默认头像'});
+      }else{
+        out({ok:1,u:k,name:u,avatar:'',def:DEF,exists:false,msg:'云端没有这个用户名的头像记录，用 def 默认头像'});
+      }
+    }).catch(function(){ out({ok:0,u:k,code:'NET',msg:'读取失败',def:DEF}); });
+  });
+})();
+</script>
+</body>
+</html>
