@@ -2,196 +2,311 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>漫花鹿Pro 发卡网站下载</title>
-<meta name="description" content="漫花鹿Pro - 搭建发卡网站的安卓应用，下载最新版本，亦可使用网页版。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>漫花鹿Pro · 下载</title>
+<meta name="description" content="漫花鹿Pro 安卓客户端下载、使用说明与官方账号">
 <link rel="icon" href="appicon.png">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
- background:#f5f7fb;color:#1a1f2c;min-height:100vh}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
- padding:14px 18px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.05)}
-.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;letter-spacing:.3px}
-.brand img{width:26px;height:26px;border-radius:8px;display:block}
-.vpill{font-size:12.5px;font-weight:700;color:#2f6df6;background:#eaf1ff;border:1px solid #d3e2ff;
- padding:5px 12px;border-radius:999px;letter-spacing:.3px}
-.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
-.hero{position:relative;background:linear-gradient(160deg,#e8f1ff 0%,#f6faff 45%,#ffffff 100%);
- border-radius:22px;padding:30px 20px 26px;text-align:center;box-shadow:0 10px 30px rgba(47,109,246,.10);
- border:1px solid #e6eefc;overflow:hidden}
-.hero:before{content:"";position:absolute;width:190px;height:190px;right:-70px;top:-80px;border-radius:50%;
- background:radial-gradient(circle,rgba(90,168,255,.28),rgba(90,168,255,0) 70%)}
-.hero:after{content:"";position:absolute;width:150px;height:150px;left:-60px;bottom:-70px;border-radius:50%;
- background:radial-gradient(circle,rgba(255,160,80,.18),rgba(255,160,80,0) 70%)}
-.icon{width:104px;height:104px;border-radius:24px;display:block;margin:0 auto;position:relative;z-index:2;
- box-shadow:0 12px 26px rgba(24,42,84,.18);border:1px solid rgba(255,255,255,.9)}
-.appname{font-size:24px;font-weight:800;margin:14px 0 0;position:relative;z-index:2;letter-spacing:.5px}
-.sub{font-size:13px;color:#6b7488;margin-top:6px;position:relative;z-index:2}
-.verline{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:700;
- color:#3d4a63;background:#fff;border:1px solid #e6ecf7;padding:6px 13px;border-radius:999px;position:relative;z-index:2}
-.verline i{width:6px;height:6px;border-radius:50%;background:#22c55e;display:block}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border:0;border-radius:14px;
- font-size:16px;font-weight:800;letter-spacing:.4px;text-decoration:none;cursor:pointer}
-.btn-main{background:linear-gradient(135deg,#2f6df6,#5a9bff);color:#fff;margin-top:20px;position:relative;z-index:2;
- box-shadow:0 10px 22px rgba(47,109,246,.30)}
-.btn-main:active{transform:translateY(1px)}
-.btn-ghost{background:#fff;color:#22304a;border:1px solid #dfe7f5;margin-top:12px;font-weight:700;
- box-shadow:0 6px 16px rgba(24,42,84,.05)}
-.card{background:#fff;border:1px solid #e9eefa;border-radius:18px;padding:16px 18px;margin-top:16px;
- box-shadow:0 6px 18px rgba(24,42,84,.05)}
-.card-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#1a1f2c;margin-bottom:10px}
-.card-h span.ic{width:22px;height:22px;border-radius:7px;background:#eaf1ff;color:#2f6df6;display:flex;
- align-items:center;justify-content:center;font-size:13px;font-weight:800}
-.ann{font-size:14px;line-height:1.85;color:#3d4557;white-space:pre-wrap;word-break:break-word}
-.ann b{color:#1a1f2c}
-.webnote{font-size:12.5px;color:#7b8496;line-height:1.7;margin-top:12px;text-align:center}
-.sect-t{font-size:13px;font-weight:800;color:#7b8496;letter-spacing:.5px;margin:24px 2px 8px}
-.mb-ta{width:100%;min-height:92px;border:1px solid #e4eaf5;border-radius:14px;padding:12px 14px;font-size:14px;
- line-height:1.7;resize:vertical;outline:none;background:#fbfcfe;font-family:inherit;color:#1a1f2c}
-.mb-ta:focus{border-color:#b9d0ff;background:#fff}
-.mb-row{display:flex;gap:10px;margin-top:10px}
-.mb-name{width:118px;height:44px;border:1px solid #e4eaf5;border-radius:12px;padding:0 12px;font-size:13.5px;
- outline:none;background:#fbfcfe;font-family:inherit}
-.mb-send{flex:1;height:44px;border:0;border-radius:12px;background:#2f6df6;color:#fff;font-size:14.5px;font-weight:800}
-.mb-send:disabled{background:#c3cddc}
-.mb-list{margin-top:14px}
-.mb-item{display:flex;gap:10px;padding:10px 0;border-top:1px dashed #edf1f8}
-.mb-av{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:linear-gradient(135deg,#2f6df6,#7fb2ff);
- color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.mb-c{flex:1;min-width:0}
-.mb-h{font-size:12px;color:#8b93a4;display:flex;justify-content:space-between;gap:8px}
-.mb-h b{color:#3d4557;font-size:12.5px}
-.mb-tx{font-size:13.5px;line-height:1.7;color:#2b3346;margin-top:3px;white-space:pre-wrap;word-break:break-word}
-.mb-img{max-width:100%;border-radius:10px;margin-top:8px;display:block;border:1px solid #eef2f9}
-.foot{text-align:center;font-size:12px;color:#a2a9b8;line-height:1.9;padding:26px 10px 0}
-.toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,20px);background:rgba(28,36,52,.92);color:#fff;
- font-size:13.5px;padding:11px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.upshow{display:none}
-@media(min-width:640px){.wrap{padding:26px 18px 60px}.icon{width:118px;height:118px}.appname{font-size:27px}}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:#2b2233;background:#f6f1f8;min-height:100vh;
+    background-image:
+      radial-gradient(1200px 600px at 8% -10%,#ffe3f1 0%,rgba(255,227,241,0) 60%),
+      radial-gradient(900px 520px at 100% 0%,#e6e9ff 0%,rgba(230,233,255,0) 55%),
+      radial-gradient(800px 600px at 50% 110%,#f3e6ff 0%,rgba(243,230,255,0) 60%);
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px 48px}
+  /* 顶栏 */
+  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+    padding:14px 0 12px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    background:linear-gradient(180deg,rgba(246,241,248,.92),rgba(246,241,248,.55) 70%,rgba(246,241,248,0))}
+  .top img{width:34px;height:34px;border-radius:11px;box-shadow:0 6px 14px rgba(150,110,170,.22)}
+  .top .nm{font-size:15px;font-weight:800;letter-spacing:.2px}
+  .top .vr{font-size:11px;color:#8b7f96;margin-top:1px}
+  .top .sp{flex:1}
+  .navbtn{display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;
+    font-size:12.5px;font-weight:700;color:#6b5b78;text-decoration:none;
+    background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 5px 14px rgba(140,110,160,.13)}
+  .navbtn:active{transform:scale(.97)}
+  .back{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#6b5b78;
+    background:none;border:0;padding:8px 6px 8px 0;cursor:pointer;font-family:inherit}
+  /* 主卡片 */
+  .hero{margin-top:8px;padding:30px 22px 24px;border-radius:28px;text-align:center;
+    background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 22px 48px rgba(150,110,175,.16),inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .hero .ico{width:104px;height:104px;border-radius:28px;display:block;margin:0 auto;
+    box-shadow:0 18px 38px rgba(150,105,175,.30)}
+  .hero h1{margin:16px 0 4px;font-size:24px;letter-spacing:.5px;font-weight:900}
+  .hero .sub{font-size:12px;color:#9a8fa6;letter-spacing:2px}
+  .pill{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 14px;border-radius:999px;
+    font-size:12.5px;font-weight:700;color:#8a5fb0;background:rgba(227,199,255,.42);border:1px solid rgba(255,255,255,.9)}
+  .dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;
+    padding:16px;border-radius:20px;border:0;font-family:inherit;font-size:16px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#c86fd8,#9a6ff0);text-decoration:none;
+    box-shadow:0 14px 30px rgba(160,90,200,.34);cursor:pointer}
+  .dl:active{transform:translateY(1px) scale(.995)}
+  .dl small{font-weight:600;font-size:11.5px;opacity:.85}
+  .stat{display:flex;margin-top:16px;border-top:1px solid rgba(180,160,200,.18);padding-top:14px}
+  .stat div{flex:1;text-align:center}
+  .stat b{display:block;font-size:17px;font-weight:900;color:#5b3f74}
+  .stat span{font-size:11px;color:#9a8fa6}
+  /* 区块 */
+  .sect{margin-top:18px;padding:18px;border-radius:24px;background:rgba(255,255,255,.72);
+    border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 30px rgba(150,115,175,.10);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .sect h2{margin:0 0 10px;font-size:14px;font-weight:900;letter-spacing:.4px;display:flex;align-items:center;gap:7px}
+  .sect h2 i{width:4px;height:15px;border-radius:3px;background:linear-gradient(#d084e4,#9a6ff0);display:inline-block}
+  .sect p{margin:0;font-size:13px;line-height:1.85;color:#5f5468}
+  .sect p+p{margin-top:8px}
+  .row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:18px;
+    background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,1);
+    box-shadow:0 8px 18px rgba(150,115,175,.10);text-decoration:none;color:inherit;cursor:pointer}
+  .row+.row{margin-top:10px}
+  .row .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:rgba(227,199,255,.5);font-size:19px;flex:none}
+  .row .tx{flex:1;min-width:0}
+  .row .tx b{display:block;font-size:13.5px;font-weight:800}
+  .row .tx span{font-size:11.5px;color:#9a8fa6}
+  .row .ar{color:#c0b3cc;font-size:16px}
+  /* 使用说明 */
+  .vcard{padding:14px;border-radius:20px;background:rgba(255,255,255,.9);border:1px solid #fff;
+    box-shadow:0 10px 22px rgba(150,115,175,.10)}
+  .vcard+.vcard{margin-top:12px}
+  .vcard .vh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .vcard .no{width:22px;height:22px;border-radius:8px;background:linear-gradient(135deg,#c86fd8,#9a6ff0);
+    color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+  .vcard .vt{font-size:13.5px;font-weight:800}
+  .vbox{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#efe7f4}
+  .vbox video,.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+  .vempty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;color:#a394b0;font-size:12px}
+  /* 账号 */
+  .card2{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;
+    background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 12px 26px rgba(150,115,175,.12)}
+  .card2+.card2{margin-top:12px}
+  .card2 img{width:56px;height:56px;border-radius:18px;object-fit:cover;flex:none;background:#eee}
+  .card2 .tx b{display:block;font-size:15px;font-weight:900}
+  .card2 .tx span{font-size:11.5px;color:#9a8fa6;display:block;margin-top:2px}
+  .card2 .tag{margin-left:auto;font-size:11px;font-weight:800;color:#8a5fb0;
+    background:rgba(227,199,255,.45);padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .foot{margin-top:22px;text-align:center;font-size:11px;color:#a394b0;line-height:1.9}
+  .hide{display:none!important}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="brand"><img src="appicon.png" alt="">漫花鹿Pro</div>
-  <div class="vpill" id="vTop">v1.7.91</div>
-</div>
-
 <div class="wrap">
-  <div class="hero">
-    <img class="icon" src="appicon.png" alt="漫花鹿Pro">
-    <div class="appname">漫花鹿Pro</div>
-    <div class="sub">发卡网站搭建工具 · 安卓客户端</div>
-    <div class="verline"><i></i>当前版本 <span id="vHero">1.7.91</span></div>
-    <a class="btn btn-main" id="dlBtn" href="#" rel="noopener">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2">
-        <path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 19h14"/></svg>
-      下载 APK
-    </a>
-    <a class="btn btn-ghost" href="./web.html" style="display:block;margin-top:10px;text-align:center;text-decoration:none;border-radius:12px;padding:13px;background:#fff;color:#2f6df6;border:1px solid #cfdefc;font-weight:700;font-size:14px">网页版 · 登录进入</a>
-    <div class="webnote" id="dlNote">点击即下载最新版安装包，安装时如提示风险请选择「仍要安装」</div>
-  </div>
 
-  <div class="card">
-    <div class="card-h"><span class="ic">!</span>公告</div>
-    <div class="ann">欢迎来到 <b>漫花鹿Pro</b>，这是一个用来搭建发卡网站的 APP。
-
-此软件用于搭建属于你自己的发卡网站：商品、卡密、订单、优惠券、店铺样式、保证金统计都能在手机上直接设置。
-
-本功能目前还没有接入真实支付，过段时间就会接入；这次的版本也已经加入了新的更新内容，记得装最新版。</div>
-  </div>
-
-  <div class="webnote">下载后直接安装，安装时如提示风险请选择「仍要安装」</div>
-
-  <div class="sect-t">留言板</div>
-  <div class="card" style="margin-top:0">
-    <div class="card-h"><span class="ic">✉</span>给漫花鹿Pro留言</div>
-    <textarea class="mb-ta" id="mbTx" placeholder="有问题、想加的功能、遇到的 bug 都可以写在这里，也可以贴截图链接"></textarea>
-    <div class="mb-row">
-      <input class="mb-name" id="mbName" placeholder="你的昵称" maxlength="16">
-      <button class="mb-send" id="mbSend">发送</button>
+  <!-- ================= 首页 ================= -->
+  <div id="v-home">
+    <div class="top">
+      <img src="appicon.png" alt="漫花鹿Pro">
+      <div>
+        <div class="nm">漫花鹿Pro</div>
+        <div class="vr">版本 <span id="verTop">1.9.04</span></div>
+      </div>
+      <div class="sp"></div>
+      <a class="navbtn" href="#" data-go="guide">使用说明</a>
     </div>
-    <div class="mb-list" id="mbList"></div>
+
+    <div class="hero">
+      <img class="ico" src="appicon.png" alt="漫花鹿Pro 图标">
+      <h1>漫花鹿Pro</h1>
+      <div class="sub">MANHUALU PRO</div>
+      <div class="pill">🚀 当前版本 v<span id="verHero">1.9.04</span></div>
+      <a class="dl" id="dlBtn" href="#" rel="noopener">下载安卓客户端 <small id="apkSize"></small></a>
+      <div class="stat">
+        <div><b id="cRun">—</b><span>启动人数</span></div>
+        <div><b id="cDl">—</b><span>下载人数</span></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <h2><i></i>公告</h2>
+      <p><b>1.9.04 已发布。</b>登录页现在只保留 GitHub 登录，点一下就能授权进入，不再需要扫码或验证码。</p>
+      <p>旧版微信扫码创建的账号已统一注销，即便有邮箱也无法再登录，会提示“此账号已注销”。</p>
+      <p>本站为漫花鹿Pro 官方下载页，安装包只从这里或 APP 内更新提示下载，别处来源不要装。</p>
+    </div>
+
+    <div class="sect">
+      <h2><i></i>快速上手</h2>
+      <a class="row" href="#" data-go="guide">
+        <div class="ic">📘</div>
+        <div class="tx"><b>使用说明</b><span>5 个视频：登录、主页、店铺、音乐、设置</span></div>
+        <div class="ar">›</div>
+      </a>
+      <a class="row" href="#" data-go="me">
+        <div class="ic">🪪</div>
+        <div class="tx"><b>我们的账号</b><span>GitHub 与抖音官方账号</span></div>
+        <div class="ar">›</div>
+      </a>
+    </div>
+
+    <div class="foot">漫花鹿Pro · 官方下载页<br>安装包与数据均加密传输</div>
   </div>
 
-  <div class="foot">漫花鹿Pro · 发卡网站搭建工具<br>本站只提供官方安装包与网页版入口</div>
-</div>
+  <!-- ================= 使用说明 ================= -->
+  <div id="v-guide" class="hide">
+    <div class="top">
+      <button class="back" data-go="home">‹ 返回</button>
+      <div class="sp"></div>
+      <div class="nm" style="font-size:14px">使用说明</div>
+      <div class="sp"></div>
+      <span style="width:52px"></span>
+    </div>
+    <div class="sect" style="margin-top:6px">
+      <h2><i></i>按顺序看这 5 个视频</h2>
+      <p>每个视频对应一个模块，看完就会用了。第一次装建议先看第 1 个。</p>
+    </div>
+    <div id="vlist" style="margin-top:14px"></div>
+    <div class="foot">视频卡住了就下拉刷新，或用 5G / Wi-Fi 重试</div>
+  </div>
 
-<div class="toast" id="toast"></div>
+  <!-- ================= 我们的账号 ================= -->
+  <div id="v-me" class="hide">
+    <div class="top">
+      <button class="back" data-go="home">‹ 返回</button>
+      <div class="sp"></div>
+      <div class="nm" style="font-size:14px">我们的账号</div>
+      <div class="sp"></div>
+      <span style="width:52px"></span>
+    </div>
+    <div class="card2" id="ghCard">
+      <img id="ghAv" src="appicon.png" alt="GitHub 头像">
+      <div class="tx"><b id="ghName">加载中…</b><span id="ghSub">GitHub 官方账号</span></div>
+      <span class="tag">GitHub</span>
+    </div>
+    <div class="card2">
+      <img src="appicon.png" alt="抖音头像">
+      <div class="tx"><b>𝓧𝓲𝓪𝓸𝔂𝓾𝓮</b><span id="dySub">抖音官方账号</span></div>
+      <span class="tag">抖音</span>
+    </div>
+    <div class="foot">以上为漫花鹿Pro 官方账号<br>其他同名账号与我们无关</div>
+  </div>
+
+</div>
 
 <script>
-var SB='https://fjarlttqnznykmvlsxma.supabase.co/rest/v1';
-var KEY='sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94';
-var CUR_VER='1.7.91', CUR_APK='https://aka.doubaocdn.com/s/IUQTjW0XAo';
-function $(i){return document.getElementById(i)}
-function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){e.classList.remove('on')},1800)}
-function api(path,opt){
-  opt=opt||{};opt.headers=Object.assign({'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},opt.headers||{});
-  return fetch(SB+path,opt).then(function(r){return r.json()});
-}
-function loadVer(){
-  api('/shop?select=data&k=eq.app').then(function(rows){
-    var d=(rows&&rows[0]&&rows[0].data)||{};
-    if(d.ver){CUR_VER=d.ver;}
-    if(d.apk){CUR_APK=d.apk;}
-    $('vTop').textContent='v'+CUR_VER;$('vHero').textContent=CUR_VER;
-    $('dlBtn').href=CUR_APK;
-    if(d.note)$('dlNote').textContent='最新版 '+CUR_VER+'：'+d.note;
-  }).catch(function(){});
-}
-loadVer();
-$('dlBtn').href=CUR_APK;
+/* ============ 可改配置 ============ */
+var CFG = {
+  SB: 'https://fjarlttqnznykmvlsxma.supabase.co/rest/v1/shop',
+  KEY: 'sb_publishable_2SUA34qjRy_yB_AgMYW81A_2KTzfL94',
+  GH_USER: 'xiaoyue20553',
+  DOUYIN_NAME: '𝓧𝓲𝓪𝓸𝔂𝓾𝓮',
+  DOUYIN_ID: '',                /* 抖音号，拿到就填这里 */
+  APK_FALLBACK: 'https://aka.doubaocdn.com/s/W7LUR674VT',
+  VER_FALLBACK: '1.9.04',
+  /* 5 个教程视频：把 mp4 链接填进 src 就会自动播放；留空显示“视频待上传” */
+  VIDEOS: [
+    { t:'第 1 课 · 登录与使用教程', src:'' },
+    { t:'第 2 课 · 主页教程',       src:'' },
+    { t:'第 3 课 · 店铺教程',       src:'' },
+    { t:'第 4 课 · 音乐教程',       src:'' },
+    { t:'第 5 课 · 设置教程',       src:'' }
+  ]
+};
+var H = { apikey: CFG.KEY, Authorization: 'Bearer ' + CFG.KEY };
 
-/* 留言 */
-function loadMsgs(){
-  api('/shop?select=data&k=eq.msg').then(function(rows){
-    var list=((rows&&rows[0]&&rows[0].data)||{}).list||[];
-    var box=$('mbList');
-    if(!list.length){box.innerHTML='<div style="font-size:12.5px;color:#9aa2b2;padding:12px 0 2px">还没有留言，第一条就交给你了</div>';return}
-    box.innerHTML=list.slice(0,8).map(function(m){
-      var tx=String(m.txt||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      var imgs=(m.imgs||[]).map(function(u){return '<img class="mb-img" src="'+u+'" alt="">'}).join('');
-      return '<div class="mb-item"><div class="mb-av">'+(String(m.name||'漫').slice(0,1))+'</div>'+
-        '<div class="mb-c"><div class="mb-h"><b>'+String(m.name||'匿名').replace(/[<>]/g,'')+'</b><span>'+(m.at||'')+'</span></div>'+
-        '<div class="mb-tx">'+tx+'</div>'+imgs+'</div></div>';
-    }).join('');
+/* ============ 视图切换 ============ */
+function show(id){
+  ['home','guide','me'].forEach(function(k){
+    document.getElementById('v-'+k).classList.toggle('hide', k!==id);
+  });
+  window.scrollTo(0,0);
+  if(id==='me') loadGithub();
+  if(history.replaceState) history.replaceState(null,'','#'+id);
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-go]');
+  if(t){ e.preventDefault(); show(t.getAttribute('data-go')); }
+});
+show((location.hash||'#home').slice(1)==='guide'?'guide':
+     (location.hash||'#home').slice(1)==='me'?'me':'home');
+
+/* ============ 版本 / 安装包 ============ */
+function fmtSize(n){
+  if(!n) return '';
+  var mb=n/1048576;
+  return mb>0.5? '· '+mb.toFixed(1)+'MB' : '';
+}
+fetch(CFG.SB+'?select=data&k=eq.app',{headers:H}).then(function(r){return r.json()}).then(function(a){
+  var d=(a&&a[0]&&a[0].data)||{};
+  var v=d.ver||CFG.VER_FALLBACK, apk=d.apk||CFG.APK_FALLBACK;
+  document.getElementById('verTop').textContent=v;
+  document.getElementById('verHero').textContent=v;
+  var b=document.getElementById('dlBtn');
+  b.href=apk;
+  b.setAttribute('download','');
+}).catch(function(){});
+
+/* ============ 下载人数（真实累加）+ 启动人数（真实心跳数） ============ */
+function readStat(){
+  fetch(CFG.SB+'?select=data&k=eq.stat',{headers:H}).then(function(r){return r.json()}).then(function(a){
+    var d=(a&&a[0]&&a[0].data)||{};
+    document.getElementById('cDl').textContent = (d.dl||0) + ' 次';
+    document.getElementById('cRun').textContent = (d.run||'—') + (typeof d.run==='number'?' 人':'');
+  }).catch(function(){});
+  /* 启动人数：心跳行数 = 真实启动过的设备/账号数 */
+  fetch(CFG.SB+'?select=k&k=like.guard:hb:*',{headers:Object.assign({Prefer:'count=exact',Range:'0-0'},H)})
+    .then(function(r){
+      var cr=r.headers.get('content-range')||'';
+      var n=parseInt((cr.split('/')[1]||''),10);
+      if(!isNaN(n)&&n>0){ setRun(n); return; }
+      /* 头被中间层吞掉时，退回整表读取计数 */
+      return fetch(CFG.SB+'?select=k&k=like.guard:hb:*&limit=5000',{headers:H})
+        .then(function(x){return x.json()})
+        .then(function(list){ if(list&&list.length) setRun(list.length); });
+    }).catch(function(){});
+}
+function setRun(n){
+  document.getElementById('cRun').textContent=n+' 人';
+  patchStat({run:n});
+}
+function patchStat(patch){
+  fetch(CFG.SB+'?select=data&k=eq.stat',{headers:H}).then(function(r){return r.json()}).then(function(a){
+    var d=Object.assign({},(a&&a[0]&&a[0].data)||{},patch);
+    fetch(CFG.SB,{method:'POST',headers:Object.assign({'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},H),
+      body:JSON.stringify([{k:'stat',data:d}])}).catch(function(){});
   }).catch(function(){});
 }
-function sendMsg(){
-  var tx=$('mbTx').value.trim();var nm=($('mbName').value||'').trim()||'匿名访客';
-  if(!tx){toast('先写点内容再发');return}
-  var btn=$('mbSend');btn.disabled=true;btn.textContent='发送中';
-  var now=new Date();var pad=function(n){return (n<10?'0':'')+n};
-  var at=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes());
-  var mine={name:nm,txt:tx,at:at,ts:Date.now(),src:'web'};
-  var tries=0;
-  function attempt(){
-    tries++;
-    return api('/shop?select=data&k=eq.msg').then(function(rows){
-      var list=((rows&&rows[0]&&rows[0].data)||{}).list||[];
-      list.unshift(mine);
-      if(list.length>60)list=list.slice(0,60);
-      return api('/shop',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
-        body:JSON.stringify([{k:'msg',data:{list:list}}])}).then(function(r){
-        if(!r||!Array.isArray(r)&&r&&r.code)throw new Error('db');
-        return true;
-      });
-    });
-  }
-  (function run(){
-    attempt().then(function(){
-      $('mbTx').value='';btn.disabled=false;btn.textContent='发送';toast('已发送，后台会看到');
-      loadMsgs();
-    }).catch(function(){
-      if(tries<3){setTimeout(run,900);return}
-      btn.disabled=false;btn.textContent='发送';toast('发送失败，网络不稳，再点一次试试');
-    });
-  })();
+document.getElementById('dlBtn').addEventListener('click',function(){
+  var el=document.getElementById('cDl');
+  var cur=parseInt((el.textContent||'0'),10)||0;
+  el.textContent=(cur+1)+' 次';
+  patchStat({dl:cur+1});
+},true);
+readStat();
+
+/* ============ 使用说明列表 ============ */
+(function(){
+  var box=document.getElementById('vlist');
+  box.innerHTML=CFG.VIDEOS.map(function(v,i){
+    var inner = v.src
+      ? '<video controls playsinline preload="metadata" src="'+v.src+'"></video>'
+      : '<div class="vempty"><span style="font-size:22px">🎬</span><span>视频待上传</span></div>';
+    return '<div class="vcard"><div class="vh"><div class="no">'+(i+1)+'</div><div class="vt">'+v.t+'</div></div>'+
+           '<div class="vbox">'+inner+'</div></div>';
+  }).join('');
+})();
+
+/* ============ GitHub 真实头像与名字 ============ */
+var ghLoaded=false;
+function loadGithub(){
+  if(ghLoaded) return; ghLoaded=true;
+  fetch('https://api.github.com/users/'+CFG.GH_USER).then(function(r){return r.json()}).then(function(u){
+    if(!u||!u.login) throw new Error('bad');
+    document.getElementById('ghAv').src=u.avatar_url;
+    document.getElementById('ghName').textContent=u.name||u.login;
+    document.getElementById('ghSub').textContent='@'+u.login;
+  }).catch(function(){
+    document.getElementById('ghName').textContent=CFG.GH_USER;
+    document.getElementById('ghSub').textContent='@'+CFG.GH_USER;
+  });
 }
-$('mbSend').onclick=sendMsg;
-loadMsgs();
+if(CFG.DOUYIN_ID) document.getElementById('dySub').textContent='抖音号 '+CFG.DOUYIN_ID;
 </script>
 </body>
 </html>
